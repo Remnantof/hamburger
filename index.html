@@ -254,25 +254,191 @@ footer b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:22px}
 .prtext{font-family:"Black Han Sans",sans-serif;font-size:clamp(17px,4.2vw,20px);line-height:1.4;margin-top:4px;text-wrap:balance;animation:fadeup .6s ease both}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.fl,.prfig,.prglow,.prcl,.prtext,.pet,.flap{animation:none}html{scroll-behavior:auto}.vcard{transition:none}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:100;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 @media(max-width:860px){.give,.receipts,.faq .wrap,.game .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "art" "b"}.art{max-height:300px;margin-top:8px}.nav a{padding:10px 7px;font-size:14px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 3px}.rank li{grid-template-columns:30px 50px minmax(0,1fr) auto;gap:8px;padding:8px 10px}.no{font-size:20px}.rank .mav svg{height:58px;max-width:50px}.sc{font-size:22px}.who{font-size:26px}.maker{grid-template-columns:minmax(0,1fr)}.mstage{position:static;max-width:220px;justify-self:center;width:100%}#avPrev svg{height:200px}.pav svg{height:112px}.p1 .pav svg{height:136px}.pblk{font-size:28px}.p1 .pblk{height:104px}.p2 .pblk{height:76px}.p3 .pblk{height:56px}}
+/* ===== 리뉴얼: 메인은 단순하게, 나머지는 팝업으로 ===== */
+html.lock,html.lock body{overflow:hidden}
+.top .right{gap:6px}
+.vbtn.alt{background:transparent;color:var(--bandink)}
+.logo{cursor:pointer}
+.cta .btn.big{font-size:18px;min-height:56px;padding:0 26px;background:var(--red);border-color:var(--red);color:#fff}
+.cta button.btn{font-family:"Noto Sans KR",sans-serif}
+.linkbtn{display:inline-block;margin-top:8px;padding:6px 0;border:0;background:none;color:var(--red);font:700 14px "Noto Sans KR",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.inp,input[type=search]{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--card);color:var(--ink);font:16px "Noto Sans KR",sans-serif}
+.wrap.narrow{max-width:820px}
+
+/* 메인 메뉴 타일 */
+.menu{padding-top:clamp(28px,4vw,48px)}
+.mh{font-size:clamp(24px,3vw,32px)}
+.mtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.mtile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:16px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;min-height:124px;transition:transform .12s,box-shadow .12s}
+.mtile:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 10%,transparent)}
+.mtile:active{transform:translateY(0)}
+.mtile .mi{font-size:26px;line-height:1;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--soft);margin-bottom:6px}
+.mtile b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:19px;line-height:1.2}
+.mtile small{font-size:13px;color:var(--mute);line-height:1.4}
+.mtile.hot{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#2fbf5a;box-shadow:0 0 0 3px rgba(47,191,90,.25)}
+footer .fr p{margin:0}
+footer a{color:inherit;font-weight:700}
+
+/* 내 하늘통장 카드 */
+.mesec{padding-top:24px;padding-bottom:0}
+.mecard{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:18px 20px;display:grid;gap:12px}
+.mehead{display:flex;align-items:center;gap:14px}
+.mehead .mav{flex:none}
+.mehead .mav svg{height:92px;width:auto;display:block}
+.mename{font-family:"Black Han Sans",sans-serif;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.mestat{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.coderow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;background:var(--soft);border-radius:14px}
+.coderow .code{font-size:24px}
+.coderow .sp{flex:1}
+.coderow .lbl{width:100%}
+.mecard details summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
+.mecard .pay{border-width:2px;padding:16px}
+.paybox h3{color:var(--red)}
+
+/* 팝업 시트 */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;animation:shin .22s ease-out}
+@keyframes shin{from{transform:translateY(28px);opacity:0}}
+.shead{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;padding:6px max(4vw,8px);background:var(--band);color:var(--bandink);border-bottom:1px solid color-mix(in srgb,var(--bandink) 15%,transparent)}
+.shead h2{font-size:22px;flex:1;margin:0}
+.sback{width:48px;height:48px;border-radius:12px;border:0;background:transparent;color:inherit;font:700 34px/1 sans-serif;cursor:pointer;padding-bottom:4px}
+.sback:hover{background:color-mix(in srgb,var(--bandink) 12%,transparent)}
+.sbody{padding:22px max(5vw,16px) 72px}
+.sbody .lead:first-child{margin-top:0}
+.sfoot{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+.sfoot .hint{margin:0 auto 0 0}
+.sfoot .btn{min-width:120px}
+.mdlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(20,10,4,.55)}
+.mbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:calc(100dvh - 32px);overflow:auto}
+.mbox h3{font-size:22px}
+.mbox .vrow button{border-color:var(--ink)}
+.mbox .vrow .go{background:var(--ink);color:var(--bg)}
+.mbox .vrow .x{color:var(--ink)}
+.frow{display:grid;gap:6px;margin-top:12px}
+.frow label{font-size:14px;font-weight:700}
+.pre{display:flex;align-items:center;gap:8px}
+.pre span{flex:none;font-weight:700;font-size:18px}
+.mbox a,.qfoot a{color:var(--red);font-weight:700}
+.rulebox{margin-top:22px;border:1.5px solid var(--line);border-radius:16px;padding:4px 16px;background:var(--soft)}
+.rulebox>summary{cursor:pointer;font-weight:700;padding:12px 0}
+.rulebox .rules{margin-top:6px}
+.rulebox .formula{margin-bottom:14px}
+.rulebox ol{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.mtile{transition:none}}
+
+/* 후원 폼: 캐릭터 미리보기 */
+.avrow{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.avmini{width:120px;height:150px;flex:none;border-radius:16px;background:linear-gradient(#cfeaff,#f3f9ff 64%,#e7d4a6 64%,#d8bf86);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.avmini svg{height:140px;width:auto;display:block}
+.avbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* 궁금해요 */
+.qtools{display:grid;gap:10px;margin-top:16px}
+.scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;margin-top:0}
+.scrollx .chip{flex:none}
+.seg4{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.qgrp{margin-top:26px}
+.qgrp h3{display:flex;align-items:center;gap:8px;font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.qgrp h3 small{font:500 14px "Noto Sans KR",sans-serif;color:var(--mute)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:15px 2px;cursor:pointer;font-weight:700;font-size:16.5px;line-height:1.45}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;margin-left:auto;font:700 22px/1 sans-serif;color:var(--mute);transition:transform .15s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.lv{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:2px;white-space:nowrap}
+.lv1{background:light-dark(#e3f6dc,#1d3a1b);color:light-dark(#1e6b1e,#9fe39a)}
+.lv2{background:light-dark(#fff1c4,#3d3010);color:light-dark(#7a4b00,#ffd76a)}
+.lv3{background:light-dark(#ffe0dc,#45201b);color:light-dark(#9c1c12,#ff9d92)}
+.qaa{padding:0 2px 18px}
+.qaa p{font-size:15.5px;line-height:1.8}
+.qref{margin-top:8px;font-size:13.5px;color:var(--mute)}
+.qnote{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);border-left:4px solid var(--red);font-size:14px;font-weight:700}
+mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.qfoot{margin-top:26px}
+
+/* 믿음의 선배 한마디 */
+.qtoday{background:linear-gradient(135deg,light-dark(#fff6da,#2a1a0b),light-dark(#ffe2a0,#3a2410));border-radius:22px;padding:22px 22px 18px;border:1.5px solid var(--line)}
+.qtoday .kick{color:var(--red)}
+.qtoday .qt{font-family:"Black Han Sans",sans-serif;font-size:clamp(21px,3.2vw,28px);line-height:1.5;margin-top:8px;text-wrap:balance}
+.qwho{margin-top:10px;font-size:14px;color:var(--mute)}
+.qwho b{color:var(--ink);font-size:15px}
+.qtoday .mini{margin-top:12px}
+.qcards{columns:2 300px;column-gap:14px;margin-top:14px}
+.qcard{break-inside:avoid;margin:0 0 14px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.qcard .qt{font-size:16.5px;font-weight:700;line-height:1.7}
+.qcard .qt::before{content:"“";font-family:"Black Han Sans",sans-serif;color:var(--red);font-size:32px;line-height:0;vertical-align:-12px;margin-right:4px}
+.qcard.story .qt::before{content:"✦ "}
+.qn{margin-top:8px;font-size:14px;color:var(--mute);line-height:1.6}
+
+/* 게임 */
+.gwrap{max-width:520px;margin:0 auto}
+.gpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gpick button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;display:grid;justify-items:center;gap:2px;cursor:pointer;color:var(--ink);font:700 14px/1.3 "Noto Sans KR",sans-serif}
+.gpick button span{font-size:26px;line-height:1.1}
+.gpick button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.gwrap #gDiff{justify-content:center}
+.gwrap .stage{margin-top:14px;max-width:none;width:100%}
+.gwrap .gbest{justify-content:center}
+.gwrap .grank{margin-top:20px}
+
+/* 햄버거 마을 */
+.town{padding-bottom:64px}
+.tscene{position:relative;height:clamp(300px,58vh,540px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;background:#9fd6ff}
+.tworld{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.tbg,.tbg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tppl{position:absolute;inset:0}
+.vch{position:absolute;left:0;bottom:0;pointer-events:none;will-change:transform;transform-origin:50% 100%}
+.vbody{height:100%;transform-origin:50% 100%}
+.vav{display:block}
+.vav svg{display:block;height:100%;width:auto;margin:0 auto}
+.vch.walk .vbody{animation:vbob .34s ease-in-out infinite alternate}
+@keyframes vbob{to{transform:translateY(-5%)}}
+.vflip .vav{transform:scaleX(-1)}
+.vname{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,100%);white-space:nowrap;font:700 12px/1.3 "Noto Sans KR",sans-serif;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#2a1709;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.vch.me .vname{background:#c8281c;color:#fff}
+.vch.away{opacity:.75}
+.vbub{position:absolute;left:50%;top:4%;transform:translate(-50%,-100%);white-space:nowrap;background:#fff;color:#2a1709;border-radius:14px;padding:5px 11px;font:700 14px "Noto Sans KR",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);animation:bub .25s ease-out}
+.vbub::after{content:"";position:absolute;left:50%;top:100%;border:6px solid transparent;border-top-color:#fff;transform:translateX(-50%)}
+@keyframes bub{from{opacity:0;margin-top:6px}}
+.thud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.thud span{background:rgba(255,255,255,.92);color:#2a1709;font:700 13px "Noto Sans KR",sans-serif;padding:5px 11px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tgo{position:absolute;left:50%;top:52px;transform:translateX(-50%);z-index:3;min-height:50px;padding:0 22px;border-radius:999px;border:3px solid #fff;background:#c8281c;color:#fff;font:700 16px "Noto Sans KR",sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}
+.tctl{display:flex;align-items:center;gap:8px;padding:12px max(5vw,12px) 0}
+.tarrow{flex:none;width:58px;height:58px;border-radius:16px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 22px sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.tarrow:active{background:var(--ink);color:var(--bg)}
+.temo{flex:1;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.temo button{min-height:44px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+.temo button:active{background:var(--soft)}
+.tnote{padding:10px max(5vw,16px) 0;margin-top:0}
+@media(max-width:560px){.temo{display:grid;grid-template-columns:repeat(3,48px);justify-content:center;gap:6px}.temo button{padding:0;font-size:20px;min-height:44px}.temo .el{display:none}}
+.tcloud{animation:tcl 60s linear infinite alternate}
+@keyframes tcl{to{transform:translateX(120px)}}
+.tfount{animation:tfw 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes tfw{to{transform:scaleY(.86)}}
+@media(prefers-reduced-motion:reduce){.vch.walk .vbody,.tcloud,.tfount{animation:none}}
+@media(max-width:760px){.mtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mtile{min-height:118px;padding:14px}.mtile b{font-size:18px}.qcards{columns:1}.sfoot .hint{font-size:13px}}
+.mytag{font-style:normal;font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mb" viewBox="0 0 22 18"><path d="M2 8 Q2 1 11 1 Q20 1 20 8Z" fill="#c46a22"/><rect x="1" y="8" width="20" height="2.5" rx="1.2" fill="#5fb336"/><rect x="1.5" y="10.5" width="19" height="3" rx="1.5" fill="#5b2c12"/><path d="M2 14 H20 Q20 17 17 17 H5 Q2 17 2 14Z" fill="#c46a22"/></symbol><path id="spark" d="M0 -8 Q1 -1 8 0 Q1 1 0 8 Q-1 1 -8 0 Q-1 -1 0 -8Z" fill="#fff"/></svg>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="#top">햄버거 기도회</a>
+  <a class="logo" href="#" id="logo">햄버거 기도회</a>
   <div class="right">
-    <nav class="nav"><a href="#give">후원</a><a href="#board">상급판</a><a href="#ledger">장부</a><a href="#praiseSec">칭찬</a><a href="#game">게임</a></nav>
-    <button type="button" class="vbtn" id="vOpen">말씀 뽑기</button>
+    <button type="button" class="vbtn alt" id="meChip" hidden>내 하늘통장</button>
+    <button type="button" class="vbtn" id="vOpen" data-open="verse">말씀 뽑기</button>
   </div>
 </div></header>
 
+<main>
 <section class="hero band" id="top"><div class="wrap">
   <div class="h">
     <h1>버거운 자들아<br>다 내게로 오라</h1>
@@ -310,7 +476,7 @@ footer b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:22px}
     </svg>
   </div>
   <div class="b">
-    <p class="sub">꿈의교회 청년 햄버거 기도회 · 행복은 복음에서, 행복음</p>
+    <p class="sub">꿈의교회 청년 햄버거 기도회 · <span class="nw">햄버거 + 복음 = 햄복음</span></p>
     <div class="cd">
       <p class="lbl2" id="cdLbl">다음 기도회까지</p>
       <p class="clock" id="clock">0<small>일</small>00:00:00</p>
@@ -321,151 +487,252 @@ footer b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:22px}
         <p class="when" id="gMsg"></p>
       </div>
     </div>
-    <div class="cta"><a class="btn" href="#give">햄버거 후원하기</a><a class="btn ghost" href="#board">하늘상급판 보기</a></div>
+    <div class="cta"><button type="button" class="btn big" data-open="give">🍔 햄버거 한 개 쏘기</button><button type="button" class="btn ghost" data-open="board">하늘상급판</button></div>
     <p class="note" id="demoNote">장소, 계좌, 상급판, 장부 숫자는 지금 예시 데이터예요.</p>
   </div>
 </div></section>
 
-<section class="band" id="give"><div class="wrap">
-  <h2>햄버거 후원하기</h2>
-  <p class="lead">햄버거 1개 = <b id="priceTxt">4,500원</b> (매장 가격이 바뀌면 같이 바뀌어요). 모인 돈은 전부 기도회 햄버거에 쓰고, 들어오고 나간 돈은 투명 장부에 그대로 올라가요.</p>
-  <div class="give">
-    <form class="panel" id="form" novalidate>
-      <div class="step">
-        <h3><span class="n">1</span>햄버거 몇 개 쏠까요?</h3>
-        <div class="stepper">
-          <button type="button" id="minus" aria-label="하나 빼기">−</button>
-          <span class="qty" id="qty" aria-live="polite">3</span>
-          <button type="button" id="plus" aria-label="하나 더하기">+</button>
-          <span class="won" id="qtyWon"></span>
-        </div>
-        <div class="chips" id="presets"></div>
-      </div>
-      <div class="step">
-        <h3><span class="n">2</span>하늘통장 번호</h3>
-        <p class="hint">이름이나 전화번호 대신 이 번호로 상급이 쌓여요. 처음이면 자동으로 만들어 드려요.</p>
-        <div class="seg"><button type="button" id="mNew" aria-pressed="true">처음이에요</button><button type="button" id="mHave" aria-pressed="false">번호 있어요</button></div>
-        <div id="haveBox" hidden><input type="text" id="code" placeholder="HB-7K3M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-      </div>
-      <div class="step">
-        <h3><span class="n">3</span>이름은 얼마나 보여줄까요?</h3>
-        <p class="hint" id="nameHint"></p>
-        <input type="text" id="name" placeholder="예: 홍길동" maxlength="8" autocomplete="off">
-        <div class="tiles" id="tiles"></div>
-        <div class="mini" id="miniBtns" hidden><button type="button" class="chip" id="hideAll">전부 숨기기</button><button type="button" class="chip" id="showAll">전부 보여주기</button></div>
-      </div>
-      <div class="step">
-        <h3><span class="n">4</span>내 캐릭터 꾸미기</h3>
-        <p class="hint">남자, 여자를 먼저 고르면 그에 맞는 헤어와 옷, 소품이 열려요. 이름은 숨겨도 캐릭터는 시상대와 순위표, 게임 명예의 전당에 그대로 나와요.</p>
-        <div class="maker">
-          <div class="mstage"><div id="avPrev"></div><button type="button" class="chip sm" id="avRand">랜덤으로 입히기</button></div>
-          <div class="mright"><div class="mtabs" id="avTabs" role="group" aria-label="꾸미기 부위"></div><div id="avOpts"></div></div>
-        </div>
-      </div>
-      <p class="err" id="err" role="alert"></p>
-      <button type="submit" class="btn red">후원 신청하고 입금 안내 받기</button>
-    </form>
-    <div class="side">
-      <div class="ticket" aria-live="polite">
-        <p class="lbl">하늘상급판에 이렇게 올라가요</p>
-        <div class="whorow"><div class="mav" id="pAv"></div><div><p class="who" id="pWho"></p><p class="badge"><span class="coin s gold" id="pCoin"></span><span id="pTier"></span></p></div></div>
-        <div class="calc">
-          <div><span>햄버거</span><span id="pQty"></span></div>
-          <div><span>개당 상급</span><span id="pPer"></span></div>
-          <div class="big"><span>이번 상급</span><span id="pScore"></span></div>
-          <div><span>보낼 금액</span><span id="pWon"></span></div>
-        </div>
-      </div>
-      <div class="pay" id="pay" hidden></div>
-    </div>
-  </div>
-</div></section>
+<section class="band mesec" id="meSec" hidden><div class="wrap"><div class="mecard" id="meCard" aria-live="polite"></div></div></section>
 
-<section class="band alt" id="board"><div class="wrap">
-  <h2>하늘상급판</h2>
-  <p class="lead">오른손이 하는 일을 왼손이 모르게 하라 (마 6:3). 햄버거 1개마다 코인 1개가 쌓이고, 코인 종류는 이름을 얼마나 숨겼는지로 정해져요.</p>
-  <div class="rules">
-    <div class="rule"><span class="coin gold"></span><h3>금화</h3><p class="pt">개당 10점</p><p>이름을 하나도 안 보여줌</p><p class="ex">익명의 바나바</p></div>
-    <div class="rule"><span class="coin silver"></span><h3>은화</h3><p class="pt">개당 5점</p><p>한 글자만 보여줌</p><p class="ex">홍○○</p></div>
-    <div class="rule"><span class="coin bronze"></span><h3>동화</h3><p class="pt">개당 2점</p><p>두 글자 이상, 전부는 아님</p><p class="ex">홍○동</p></div>
-    <div class="rule"><span class="coin iron"></span><h3>철가루</h3><p class="pt">개당 1점</p><p>이름 전부 공개. 그들은 자기 상을 이미 받았느니라 (마 6:2)</p><p class="ex">홍길동</p></div>
-  </div>
-  <p class="formula">익명으로 햄버거 3개 = 금화 3개 = <b>30점</b>, 실명으로 햄버거 20개 = 철가루 20개 = <b>20점</b>. 숨긴 3개가 더 높아요.</p>
-  <div class="rkctl"><div class="chips" id="rkP" role="group" aria-label="기간"></div><div class="chips" id="rkT" role="group" aria-label="코인 종류"></div></div>
-  <div class="podium" id="podium"></div>
-  <ol class="rank" id="rank"></ol>
-  <div class="more"><button type="button" class="chip" id="rkMore" hidden></button></div>
-</div></section>
-
-<section class="band" id="ledger"><div class="wrap">
-  <h2>투명 장부</h2>
-  <p class="lead">들어온 돈과 쓴 돈을 한 줄도 빼지 않고 올려요. 이름은 안 나오고, 입금할 때 적은 '받는 분 통장 표시'(버거0000)로 내 입금을 직접 찾을 수 있어요.</p>
-  <div class="sum">
-    <div><b id="sIn">0원</b><span>들어온 돈 (확인 완료)</span></div>
-    <div><b id="sOut">0원</b><span>쓴 돈</span></div>
-    <div><b id="sLeft">0원</b><span>남은 돈</span></div>
-    <div><b id="sServed">0개</b><span>대접한 햄버거</span></div>
-  </div>
-  <div class="receipts">
-    <div class="rcpt">
-      <h3><span>들어온 돈</span><span id="inCount" class="nw"></span></h3>
-      <p class="hint">'확인 중'은 관리자가 입금을 확인하면 합계에 들어가요.</p>
-      <div class="scroll"><table><thead><tr><th>날짜</th><th>통장 표시</th><th class="num">금액</th><th>상태</th></tr></thead><tbody id="inRows"></tbody></table></div>
-      <p class="rtotal"><span>합계</span><span id="inTotal" class="nw"></span></p>
-    </div>
-    <div class="rcpt">
-      <h3><span>쓴 돈</span><span id="outCount" class="nw"></span></h3>
-      <p class="hint">영수증 사진은 매 기도회 뒤에 함께 올려요.</p>
-      <div class="scroll"><table><thead><tr><th>날짜</th><th>내용</th><th class="num">금액</th></tr></thead><tbody id="outRows"></tbody></table></div>
-      <p class="rtotal"><span>합계</span><span id="outTotal" class="nw"></span></p>
-    </div>
+<section class="band menu" id="menu"><div class="wrap">
+  <h2 class="mh">더 둘러보기</h2>
+  <div class="mtiles">
+    <button type="button" class="mtile" data-open="board"><span class="mi">🏆</span><b>하늘상급판</b><small>숨길수록 커지는 상급</small></button>
+    <button type="button" class="mtile" data-open="ledger"><span class="mi">🧾</span><b>투명 장부</b><small>들어온 돈 · 쓴 돈 전부</small></button>
+    <button type="button" class="mtile" data-open="praise"><span class="mi">☁️</span><b>하나님께 칭찬받기</b><small>고개 들어 하늘 보기</small></button>
+    <button type="button" class="mtile" data-open="qa"><span class="mi">❓</span><b>궁금해요</b><small id="qaTileN">기독교 질문과 답</small></button>
+    <button type="button" class="mtile" data-open="quotes"><span class="mi">💬</span><b>믿음의 선배 한마디</b><small>기도 · 말씀 · 전도 · 위로</small></button>
+    <button type="button" class="mtile" data-open="games"><span class="mi">🎮</span><b>쉬는 시간 게임</b><small>게임 3종 · 명예의 전당</small></button>
+    <button type="button" class="mtile hot" data-open="town"><span class="mi">🏘️</span><b>햄버거 마을</b><small id="townTile">접속한 친구들 만나기</small></button>
+    <button type="button" class="mtile" data-open="faq"><span class="mi">💡</span><b>이용 안내</b><small>번호 찾기 · 자주 묻는 질문</small></button>
   </div>
 </div></section>
-
-<section class="band praiseband" id="praiseSec"><div class="wrap">
-  <div><h2>하나님께 칭찬받기</h2><p class="lead">오늘도 수고 많았어요. 잠깐 고개를 들어 하늘을 올려다볼까요?</p></div>
-  <button type="button" class="btn" id="prOpen">고개 들어 하늘 보기</button>
-</div></section>
-
-<section class="band game alt" id="game"><div class="wrap">
-  <div class="ginfo">
-    <h2>쉬는 시간 게임</h2>
-    <div class="seg seg3"><button type="button" id="tHouse" aria-pressed="true">반석 위에 집 짓기</button><button type="button" id="tBurger" aria-pressed="false">하늘 버거 주문받기</button><button type="button" id="tDef" aria-pressed="false">사탄을 막아라</button></div>
-    <p class="lead" id="gLead"></p>
-    <ol id="gRules"></ol>
-    <div class="chips" id="gDiff" role="group" aria-label="난이도"></div>
-    <p class="dnote" id="gDnote"></p>
-    <div class="gbest"><div><b id="gBest">0</b><span id="gBestL">이 폰 최고 기록</span></div><div><b id="gLast">-</b><span>방금 기록</span></div></div>
-    <div class="grank"><h3>명예의 전당</h3><p class="hint" id="gRankL"></p><ol class="rank mini" id="gRank"></ol></div>
-  </div>
-  <div class="stage" id="stage">
-    <canvas id="cv" tabindex="0" aria-label="게임 화면"></canvas>
-    <div class="gover" id="gOver">
-      <h3 id="gTitle"></h3>
-      <p id="gText"></p>
-      <button type="button" class="btn" id="gStart">시작하기</button>
-    </div>
-  </div>
-</div></section>
-
-<section class="band faq"><div class="wrap">
-  <h2>자주 묻는 질문</h2>
-  <div>
-    <details open><summary>하늘통장 번호가 뭐예요?</summary><p>첫 후원 때 자동으로 만들어지는 내 번호예요. 이 번호로 상급이 쌓이고, 무작위 9자리라 남이 짐작해서 쓸 수 없어요. 이 폰에는 자동으로 기억되고, 다른 폰에서 후원할 땐 '번호 있어요'를 누르고 입력하면 돼요.</p></details>
-    <details><summary>번호를 잃어버렸어요</summary><p>입금한 날짜와 받는 분 통장 표시(버거0000)를 청년부 임원에게 알려주면 찾아드려요.</p></details>
-    <details><summary>이름 공개 방식을 바꾸면요?</summary><p>공개 방식은 사람마다 하나예요. 바꾸면 지난 기록도 전부 새 방식으로 보이고 상급도 다시 계산돼요. 그래서 이번엔 앞 글자, 다음엔 끝 글자를 보여줘서 이름이 맞춰지는 일이 없어요.</p></details>
-    <details><summary>캐릭터를 바꾸고 싶어요</summary><p>'번호 있어요'로 다음 후원을 할 때 캐릭터를 새로 꾸미면 바뀌어요. 이름을 숨겨도 캐릭터는 보이니, 너무 나를 드러내는 모습이 싫으면 랜덤으로 만들어도 돼요.</p></details>
-    <details><summary>왜 숨길수록 상급이 커요?</summary><p>예수님은 구제를 은밀하게 하라고, 그러면 은밀한 중에 보시는 아버지께서 갚으신다고 하셨어요 (마 6:3-4). 상급판은 그 말씀을 재미있게 옮겨 본 거예요.</p></details>
-    <details><summary>햄버거 가격이 바뀌면 내 상급도 바뀌어요?</summary><p>아니요. 후원할 때의 햄버거 개수와 금액 그대로 기록돼요. 가격이 바뀌면 그 뒤 후원부터 새 가격이 적용돼요.</p></details>
-    <details><summary>입금하면 언제 반영돼요?</summary><p>관리자가 입금을 확인하면 상급판에 올라가요. 그 전까지는 장부에 '확인 중'으로 보여요.</p></details>
-    <details><summary>남은 돈은 어떻게 돼요?</summary><p>다음 기도회 햄버거로 넘어가요. 햄버거 말고 다른 곳에는 쓰지 않아요.</p></details>
-  </div>
-</div></section>
+</main>
 
 <footer class="band"><div class="wrap">
-  <div><b>햄버거 기도회</b><p>꿈의교회 청년부 · 행복은 복음에서, 행복음</p></div>
-  <p>성경 본문: 개역한글 · 문의는 청년부 임원에게</p>
+  <div><b>햄버거 기도회</b><p>꿈의교회 청년 · 햄버거 + 복음 = 햄복음</p></div>
+  <div class="fr"><p>문의사항 : <a href="mailto:kto6459@naver.com">kto6459@naver.com</a></p><p>성경 본문 : 개역한글</p></div>
 </div></footer>
+
+<!-- ===== 팝업: 후원하기 ===== -->
+<div class="sheet" id="sh-give" hidden role="dialog" aria-modal="true" aria-labelledby="t-give">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-give">햄버거 후원하기</h2></div>
+  <div class="sbody"><div class="wrap">
+    <p class="lead">햄버거 1개 = <b id="priceTxt">4,500원</b>. 모인 돈은 전부 기도회 햄버거에 쓰고, 들어오고 나간 돈은 투명 장부에 그대로 올라가요.</p>
+    <div class="give">
+      <form class="panel" id="form" novalidate>
+        <div class="step">
+          <h3><span class="n">1</span>햄버거 몇 개 쏠까요?</h3>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="하나 빼기">−</button>
+            <span class="qty" id="qty" aria-live="polite">3</span>
+            <button type="button" id="plus" aria-label="하나 더하기">+</button>
+            <span class="won" id="qtyWon"></span>
+          </div>
+          <div class="chips" id="presets"></div>
+        </div>
+        <div class="step">
+          <h3><span class="n">2</span>하늘통장 번호</h3>
+          <p class="hint">이름이나 전화번호 대신 이 번호로 상급이 쌓여요. 처음이면 자동으로 만들어 드려요.</p>
+          <div class="seg"><button type="button" id="mNew" aria-pressed="true">처음이에요</button><button type="button" id="mHave" aria-pressed="false">번호 있어요</button></div>
+          <div id="haveBox" hidden><input type="text" id="code" placeholder="HB-7K3M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="linkbtn" data-open="recover">번호를 잊어버렸어요</button></div>
+        </div>
+        <div class="step">
+          <h3><span class="n">3</span>이름은 얼마나 보여줄까요?</h3>
+          <p class="hint" id="nameHint"></p>
+          <input type="text" id="name" placeholder="예: 홍길동" maxlength="8" autocomplete="off">
+          <div class="tiles" id="tiles"></div>
+          <div class="mini" id="miniBtns" hidden><button type="button" class="chip" id="hideAll">전부 숨기기</button><button type="button" class="chip" id="showAll">전부 보여주기</button></div>
+        </div>
+        <div class="step">
+          <h3><span class="n">4</span>내 캐릭터</h3>
+          <p class="hint">이름은 숨겨도 캐릭터는 시상대, 순위표, 게임 명예의 전당, 햄버거 마을에 나와요.</p>
+          <div class="avrow"><div class="avmini" id="avMini"></div><div class="avbtns"><button type="button" class="chip" data-open="avatar">캐릭터 꾸미기</button><button type="button" class="chip" id="avRandG">랜덤으로 입히기</button></div></div>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button type="submit" class="btn red">후원 신청하고 입금 안내 받기</button>
+      </form>
+      <div class="side">
+        <div class="ticket" aria-live="polite">
+          <p class="lbl">하늘상급판에 이렇게 올라가요</p>
+          <div class="whorow"><div class="mav" id="pAv"></div><div><p class="who" id="pWho"></p><p class="badge"><span class="coin s gold" id="pCoin"></span><span id="pTier"></span></p></div></div>
+          <div class="calc">
+            <div><span>햄버거</span><span id="pQty"></span></div>
+            <div><span>개당 상급</span><span id="pPer"></span></div>
+            <div class="big"><span>이번 상급</span><span id="pScore"></span></div>
+            <div><span>보낼 금액</span><span id="pWon"></span></div>
+          </div>
+        </div>
+        <div class="pay" id="pay" hidden></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ===== 팝업: 캐릭터 꾸미기 ===== -->
+<div class="sheet" id="sh-avatar" hidden role="dialog" aria-modal="true" aria-labelledby="t-avatar">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-avatar">내 캐릭터 꾸미기</h2></div>
+  <div class="sbody"><div class="wrap">
+    <p class="hint" style="margin-top:0">남자, 여자를 먼저 고르면 그에 맞는 헤어와 옷, 소품이 열려요.</p>
+    <div class="maker">
+      <div class="mstage"><div id="avPrev"></div><button type="button" class="chip sm" id="avRand">랜덤으로 입히기</button></div>
+      <div class="mright"><div class="mtabs" id="avTabs" role="group" aria-label="꾸미기 부위"></div><div id="avOpts"></div></div>
+    </div>
+  </div></div>
+  <div class="sfoot"><p class="hint" id="avSaveHint"></p><button type="button" class="btn" id="avDone">완료</button></div>
+</div>
+
+<!-- ===== 팝업: 번호 찾기 ===== -->
+<div class="mdlg" id="sh-recover" hidden role="dialog" aria-modal="true" aria-labelledby="t-recover">
+  <form class="mbox" id="rcForm" novalidate>
+    <h3 id="t-recover">하늘통장 번호 찾기</h3>
+    <p class="hint">입금할 때 ‘받는 분 통장 표시’에 적은 입금표시, 보낸 금액, 입금한 날짜를 넣어 주세요. 은행 앱 이체 내역에서 확인할 수 있어요.</p>
+    <div class="frow"><label for="rcM">입금표시</label><div class="pre"><span>버거</span><input class="inp" id="rcM" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off"></div></div>
+    <div class="frow"><label for="rcA">보낸 금액 (원)</label><input class="inp" id="rcA" inputmode="numeric" placeholder="4500" autocomplete="off"></div>
+    <div class="frow"><label for="rcD">입금한 날짜</label><input class="inp" id="rcD" type="date"></div>
+    <p class="err" id="rcErr" role="alert"></p>
+    <div class="vrow"><button type="submit" class="go">번호 찾기</button><button type="button" class="x" data-close>닫기</button></div>
+    <p class="hint">그래도 안 되면 입금 날짜, 금액, 입금표시를 <a href="mailto:kto6459@naver.com">kto6459@naver.com</a>으로 보내 주세요. 확인해서 알려 드려요.</p>
+  </form>
+</div>
+
+<!-- ===== 팝업: 하늘상급판 ===== -->
+<div class="sheet" id="sh-board" hidden role="dialog" aria-modal="true" aria-labelledby="t-board">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-board">하늘상급판</h2></div>
+  <div class="sbody"><div class="wrap">
+    <p class="lead">오른손이 하는 일을 왼손이 모르게 하라 (마 6:3). 햄버거 1개마다 코인 1개가 쌓이고, 코인 종류는 이름을 얼마나 숨겼는지로 정해져요.</p>
+    <div class="rkctl"><div class="chips" id="rkP" role="group" aria-label="기간"></div><div class="chips" id="rkT" role="group" aria-label="코인 종류"></div></div>
+    <div class="podium" id="podium"></div>
+    <ol class="rank" id="rank"></ol>
+    <div class="more"><button type="button" class="chip" id="rkMore" hidden></button></div>
+    <details class="rulebox">
+      <summary>상급은 이렇게 계산해요</summary>
+      <div class="rules">
+        <div class="rule"><span class="coin gold"></span><h3>금화</h3><p class="pt">개당 10점</p><p>이름을 하나도 안 보여줌</p><p class="ex">익명의 바나바</p></div>
+        <div class="rule"><span class="coin silver"></span><h3>은화</h3><p class="pt">개당 5점</p><p>한 글자만 보여줌</p><p class="ex">홍○○</p></div>
+        <div class="rule"><span class="coin bronze"></span><h3>동화</h3><p class="pt">개당 2점</p><p>두 글자 이상, 전부는 아님</p><p class="ex">홍○동</p></div>
+        <div class="rule"><span class="coin iron"></span><h3>철가루</h3><p class="pt">개당 1점</p><p>이름 전부 공개. 그들은 자기 상을 이미 받았느니라 (마 6:2)</p><p class="ex">홍길동</p></div>
+      </div>
+      <p class="formula">익명으로 햄버거 3개 = 금화 3개 = <b>30점</b>, 실명으로 햄버거 20개 = 철가루 20개 = <b>20점</b>. 숨긴 3개가 더 높아요.</p>
+    </details>
+  </div></div>
+</div>
+
+<!-- ===== 팝업: 투명 장부 ===== -->
+<div class="sheet" id="sh-ledger" hidden role="dialog" aria-modal="true" aria-labelledby="t-ledger">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-ledger">투명 장부</h2></div>
+  <div class="sbody"><div class="wrap">
+    <p class="lead">들어온 돈과 쓴 돈을 한 줄도 빼지 않고 올려요. 이름과 입금표시는 나오지 않고, 내 후원은 ‘내 후원’ 표시로 찾을 수 있어요.</p>
+    <div class="sum">
+      <div><b id="sIn">0원</b><span>들어온 돈 (확인 완료)</span></div>
+      <div><b id="sOut">0원</b><span>쓴 돈</span></div>
+      <div><b id="sLeft">0원</b><span>남은 돈</span></div>
+      <div><b id="sServed">0개</b><span>대접한 햄버거</span></div>
+    </div>
+    <div class="receipts">
+      <div class="rcpt">
+        <h3><span>들어온 돈</span><span id="inCount" class="nw"></span></h3>
+        <p class="hint">입금이 확인되면 바로 올라가요.</p>
+        <div class="scroll"><table><thead><tr><th>날짜</th><th>햄버거</th><th class="num">금액</th><th>상태</th></tr></thead><tbody id="inRows"></tbody></table></div>
+        <p class="rtotal"><span>합계</span><span id="inTotal" class="nw"></span></p>
+      </div>
+      <div class="rcpt">
+        <h3><span>쓴 돈</span><span id="outCount" class="nw"></span></h3>
+        <p class="hint">영수증 사진은 매 기도회 뒤에 함께 올려요.</p>
+        <div class="scroll"><table><thead><tr><th>날짜</th><th>내용</th><th class="num">금액</th></tr></thead><tbody id="outRows"></tbody></table></div>
+        <p class="rtotal"><span>합계</span><span id="outTotal" class="nw"></span></p>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ===== 팝업: 궁금해요 ===== -->
+<div class="sheet" id="sh-qa" hidden role="dialog" aria-modal="true" aria-labelledby="t-qa">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-qa">궁금해요</h2></div>
+  <div class="sbody"><div class="wrap narrow">
+    <p class="lead">처음 믿는 친구부터 오래 믿은 성도까지 한 번쯤 궁금했던 질문들이에요. 교단을 넘어 함께 고백하는 내용을 중심으로, 다섯 문장 안에 담았어요.</p>
+    <div class="qtools">
+      <input class="inp" type="search" id="qaQ" placeholder="질문 검색 (예: 지옥, 진화론, 가톨릭)" autocomplete="off">
+      <div class="chips scrollx" id="qaCat" role="group" aria-label="주제"></div>
+      <div class="seg seg4" id="qaLv" role="group" aria-label="난이도"></div>
+    </div>
+    <p class="hint" id="qaCount"></p>
+    <div id="qaList"></div>
+    <p class="hint qfoot">더 깊은 이야기는 목회자나 믿음의 선배와 나눠 보세요. 다른 질문이 있으면 kto6459@naver.com으로 보내 주세요.</p>
+  </div></div>
+</div>
+
+<!-- ===== 팝업: 믿음의 선배 한마디 ===== -->
+<div class="sheet" id="sh-quotes" hidden role="dialog" aria-modal="true" aria-labelledby="t-quotes">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-quotes">믿음의 선배 한마디</h2></div>
+  <div class="sbody"><div class="wrap narrow">
+    <div class="qtoday" id="qtToday"></div>
+    <div class="chips scrollx" id="qtCat" role="group" aria-label="주제" style="margin-top:18px"></div>
+    <div class="qcards" id="qtList"></div>
+    <p class="hint">오래된 책과 편지에서 옮긴 말을 우리말로 풀었어요. 출처를 확인하기 어려운 유명한 말은 일부러 넣지 않았어요.</p>
+  </div></div>
+</div>
+
+<!-- ===== 팝업: 게임 ===== -->
+<div class="sheet" id="sh-games" hidden role="dialog" aria-modal="true" aria-labelledby="t-games">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-games">쉬는 시간 게임</h2></div>
+  <div class="sbody"><div class="gwrap">
+    <div class="gpick" role="group" aria-label="게임 고르기">
+      <button type="button" id="tHouse" aria-pressed="true"><span>🏠</span>반석 위에<br>집 짓기</button>
+      <button type="button" id="tBurger" aria-pressed="false"><span>🍔</span>하늘 버거<br>주문받기</button>
+      <button type="button" id="tDef" aria-pressed="false"><span>🛡️</span>사탄을<br>막아라</button>
+    </div>
+    <div class="chips" id="gDiff" role="group" aria-label="난이도"></div>
+    <div class="stage" id="stage">
+      <canvas id="cv" tabindex="0" aria-label="게임 화면"></canvas>
+      <div class="gover" id="gOver">
+        <h3 id="gTitle"></h3>
+        <p id="gText"></p>
+        <button type="button" class="btn" id="gStart">시작하기</button>
+      </div>
+    </div>
+    <div class="gbest"><div><b id="gBest">0</b><span id="gBestL">이 폰 최고 기록</span></div><div><b id="gLast">-</b><span>방금 기록</span></div></div>
+    <details class="ginfo rulebox"><summary>게임 방법</summary><p class="lead" id="gLead"></p><ol id="gRules"></ol><p class="dnote" id="gDnote"></p></details>
+    <div class="grank"><h3>명예의 전당</h3><p class="hint" id="gRankL"></p><ol class="rank mini" id="gRank"></ol></div>
+  </div></div>
+</div>
+
+<!-- ===== 팝업: 햄버거 마을 ===== -->
+<div class="sheet" id="sh-town" hidden role="dialog" aria-modal="true" aria-labelledby="t-town">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-town">햄버거 마을</h2></div>
+  <div class="town">
+    <div class="tscene" id="tScene" aria-label="마을 화면. 누르면 그쪽으로 걸어가요">
+      <div class="tworld" id="tWorld"><div class="tbg" id="tBg"></div><div class="tppl" id="tPpl"></div></div>
+      <div class="thud"><span class="live" id="tOnline">마을에 들어가는 중</span></div>
+      <button type="button" class="tgo" id="tGo" hidden></button>
+    </div>
+    <div class="tctl">
+      <button type="button" class="tarrow" id="tL" aria-label="왼쪽으로 걷기">◀</button>
+      <div class="temo" id="tEmo" role="group" aria-label="인사하기"></div>
+      <button type="button" class="tarrow" id="tR" aria-label="오른쪽으로 걷기">▶</button>
+    </div>
+    <p class="hint tnote">화면을 누르면 그쪽으로 걸어가요. 교회, 질문 우체통, 상급판 게시판, 말씀 샘, 오락실, 햄버거 가게 앞에 서면 들어갈 수 있어요.</p>
+    <div class="mini tnote"><button type="button" class="chip sm" data-open="avatar">내 캐릭터 꾸미기</button></div>
+  </div>
+</div>
+
+<!-- ===== 팝업: 이용 안내 ===== -->
+<div class="sheet" id="sh-faq" hidden role="dialog" aria-modal="true" aria-labelledby="t-faq">
+  <div class="shead"><button type="button" class="sback" data-close aria-label="닫기">‹</button><h2 id="t-faq">이용 안내</h2></div>
+  <div class="sbody"><div class="wrap narrow faq">
+    <details open><summary>하늘통장 번호가 뭐예요?</summary><p>첫 후원 때 자동으로 만들어지는 내 번호예요. 이 번호로 상급이 쌓이고, 무작위 9자리라 남이 짐작해서 쓸 수 없어요. 이 폰에는 자동으로 기억되고, 다른 폰에서는 ‘번호 있어요’를 누르고 입력하면 내 기록과 캐릭터가 그대로 불러와져요.</p></details>
+    <details><summary>번호를 잃어버렸어요</summary><p>입금표시(버거0000), 보낸 금액, 입금한 날짜만 알면 바로 찾을 수 있어요. 은행 앱의 이체 내역에서 확인해 보세요.</p><div class="mini"><button type="button" class="chip" data-open="recover">번호 찾기</button></div></details>
+    <details><summary>번호를 잃어버리지 않으려면요?</summary><p>후원하고 나면 메인 화면 ‘내 하늘통장’에 번호가 떠요. ‘카톡·메모에 저장’을 눌러 나에게 보내 두거나 화면을 캡처해 두면 안전해요.</p></details>
+    <details><summary>입금하면 언제 반영돼요?</summary><p>입금할 때 ‘받는 분 통장 표시’에 입금표시(버거0000)를 적으면 확인이 빨라요. 입금표시를 깜빡했어도 금액이 맞으면 대부분 확인되고, 아니면 관리자가 직접 확인해요. 확인되면 상급판과 장부에 올라가고, 내 화면에 칭찬 장면이 떠요.</p></details>
+    <details><summary>이름 공개 방식을 바꾸면요?</summary><p>공개 방식은 사람마다 하나예요. 바꾸면 지난 기록도 전부 새 방식으로 보이고 상급도 다시 계산돼요. 그래서 이번엔 앞 글자, 다음엔 끝 글자를 보여줘서 이름이 맞춰지는 일이 없어요.</p></details>
+    <details><summary>캐릭터를 바꾸고 싶어요</summary><p>‘캐릭터 꾸미기’에서 바꾸고 ‘이 캐릭터로 저장’을 누르면 바로 바뀌어요. 이름을 숨겨도 캐릭터는 보이니, 나를 너무 드러내는 모습이 싫으면 랜덤으로 만들어도 돼요.</p></details>
+    <details><summary>왜 숨길수록 상급이 커요?</summary><p>예수님은 구제를 은밀하게 하라고, 그러면 은밀한 중에 보시는 아버지께서 갚으신다고 하셨어요 (마 6:3-4). 상급판은 그 말씀을 재미있게 옮겨 본 거예요.</p></details>
+    <details><summary>햄버거 가격이 바뀌면 내 상급도 바뀌어요?</summary><p>아니요. 후원할 때의 햄버거 개수와 금액 그대로 기록돼요. 가격이 바뀌면 그 뒤 후원부터 새 가격이 적용돼요.</p></details>
+    <details><summary>남은 돈은 어떻게 돼요?</summary><p>다음 기도회 햄버거로 넘어가요. 햄버거 말고 다른 곳에는 쓰지 않아요.</p></details>
+    <details><summary>햄버거 마을은 뭐예요?</summary><p>지금 홈페이지에 들어와 있는 친구들의 캐릭터가 함께 보이는 작은 마을이에요. 화면을 눌러 걸어 다니고, 인사 버튼으로 인사할 수 있어요. 글로 대화하는 기능은 없어서 안심하고 놀아도 돼요.</p></details>
+    <details><summary>문의는 어디로 해요?</summary><p>kto6459@naver.com으로 보내 주세요.</p></details>
+  </div></div>
+</div>
 
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="vText">
   <div class="vcard" id="vcard" title="눌러서 다른 말씀 보기">
@@ -561,6 +828,279 @@ const VERSES=[
   ["주는 것이 받는 것보다 복이 있다","사도행전 20:35"],
   ["누구든지 나의 이 말을 듣고 행하는 자는 그 집을 반석 위에 지은 지혜로운 사람 같으리니","마태복음 7:24"]
 ];
+/* ===== 궁금해요: 기독교 Q&A ===== */
+const QCAT=[
+  ["start","🌱","신앙 첫걸음"],
+  ["church","⛪","교회 생활"],
+  ["pain","🌧️","고통과 악"],
+  ["salv","✝️","구원과 심판"],
+  ["bible","📖","성경"],
+  ["jesus","🏛️","예수님과 역사"],
+  ["sci","🔭","과학과 신앙"],
+  ["relig","🧭","다른 종교·교파"],
+  ["phil","💭","철학과 질문"]
+];
+const QLV=["","쉬움","중간","어려움"];
+const QA=[
+/* 신앙 첫걸음 */
+{c:"start",d:1,q:"하나님은 어떤 분이에요?",
+ a:"성경은 하나님을 세상을 지으신 창조주이시면서, 우리를 이름으로 부르시는 인격적인 아버지로 소개해요. 하나님은 완전히 거룩하시고 정의로우시지만, 동시에 사랑 그 자체이신 분이에요. 그 사랑은 말로만이 아니라 아들 예수님을 보내 주신 사건으로 가장 분명하게 드러났어요. 그래서 예수님은 “나를 본 자는 아버지를 보았거늘”이라고 하셨어요. 하나님이 어떤 분인지 궁금하면, 복음서에서 예수님을 천천히 만나 보는 게 가장 좋은 출발점이에요.",
+ r:"요일 4:8 · 요 14:9 · 사 43:1"},
+{c:"start",d:1,q:"예수님은 누구예요?",
+ a:"예수님은 약 2천 년 전 이스라엘에서 태어나 가르치시고, 병든 사람을 고치시고, 로마 총독 빌라도 때 십자가에서 돌아가신 실제 인물이에요. 기독교는 그분이 단지 훌륭한 선생님이 아니라 사람이 되어 오신 하나님의 아들이라고 고백해요. 예수님은 우리 죄를 대신 지고 죽으셨고, 사흘 만에 다시 살아나셨어요. 이 고백은 개신교, 가톨릭, 정교회가 함께 받아들이는 오래된 신앙고백(니케아 신경)의 중심이기도 해요. 그래서 기독교를 한마디로 말하면 ‘예수님이 누구신가’에 대한 대답이에요.",
+ r:"고전 15:3-4 · 요 1:14 · 마 16:15-16"},
+{c:"start",d:1,q:"믿는다는 건 정확히 뭐예요?",
+ a:"믿음은 무조건 우기는 것이 아니라, 알게 된 하나님을 신뢰하고 내 삶을 맡기는 거예요. 의자가 튼튼하다고 머리로 아는 것과 실제로 앉아 보는 것이 다르듯, 믿음은 앎에서 신뢰로 한 걸음 내딛는 일이에요. 처음부터 확신이 가득할 필요는 없어요. 성경에는 “내가 믿나이다 나의 믿음 없는 것을 도와주소서”라고 고백한 아버지가 나오는데, 예수님은 그 사람을 외면하지 않으셨어요. 작은 믿음이라도 정직하게 예수님께 가져가면 그게 시작이에요.",
+ r:"막 9:24 · 히 11:1 · 엡 2:8"},
+{c:"start",d:1,q:"기도는 어떻게 해요? 길게 해야 해요?",
+ a:"기도는 하나님과 나누는 대화라서, 친한 사람에게 말하듯 솔직하게 하면 돼요. 길이나 멋진 표현보다 마음이 중요하고, 예수님도 말을 많이 해야 들으시는 줄 알지 말라고 하셨어요. 어떻게 할지 막막하면 예수님이 가르쳐 주신 주기도문을 천천히 따라 해 보세요. 감사한 것, 잘못한 것, 부탁할 것, 다른 사람을 위한 것을 차례로 짧게 말해 보는 것도 좋아요. 마지막에 “예수님의 이름으로 기도합니다”라고 마치는 건, 예수님 덕분에 하나님께 나아간다는 고백이에요.",
+ r:"마 6:7-13 · 빌 4:6 · 요 14:13"},
+{c:"start",d:2,q:"죄가 뭐예요? 저는 나쁜 사람이 아닌데요.",
+ a:"성경에서 죄는 법을 어긴 범죄만이 아니라, 하나님을 떠나 내 중심으로 사는 상태와 그 열매 전체를 가리켜요. 신약에서 죄로 번역된 말(하마르티아)에는 ‘과녁을 빗나가다’라는 뜻도 있어서, 하나님이 지으신 원래 모습에서 벗어난 것을 말해요. 다른 사람과 비교하면 괜찮아 보여도, 기준이 하나님의 완전하심이라면 누구도 자신 있게 서기 어려워요. 그래서 기독교의 좋은 소식은 “착한 사람이 되어라”가 아니라 “하나님이 먼저 너를 찾아오셨다”는 거예요. 죄를 인정하는 건 나를 깎아내리는 일이 아니라, 은혜를 받을 자리에 서는 일이에요.",
+ r:"롬 3:23 · 롬 5:8 · 요일 1:9"},
+{c:"start",d:2,q:"의심이 생기면 믿음이 없는 거예요?",
+ a:"아니에요, 의심은 믿음의 반대라기보다 믿음이 자라는 과정에서 자주 찾아오는 손님이에요. 제자 도마도 부활을 직접 확인하기 전엔 믿지 않겠다고 했지만, 예수님은 그를 꾸짖기보다 찾아가 상처를 보여 주셨어요. 시편에도 “어느 때까지니이까”라며 하나님께 묻는 기도가 가득해요. 중요한 건 의심을 숨기거나 혼자 끌어안기보다, 하나님께 정직하게 묻고 믿음의 사람들과 함께 답을 찾아가는 거예요. 이 ‘궁금해요’ 페이지도 그런 질문들을 위해 만들었어요.",
+ r:"요 20:24-29 · 시 13:1 · 유 1:22"},
+{c:"start",d:1,q:"성경은 어디서부터 읽으면 좋아요?",
+ a:"처음이라면 창세기 1장부터 순서대로 읽기보다, 예수님 이야기가 담긴 복음서부터 읽는 걸 추천해요. 그중 마가복음은 짧고 빠르게 전개돼서 한 주면 다 읽을 수 있고, 요한복음은 예수님이 누구신지를 깊이 보여 줘요. 마음이 힘들 땐 시편을, 일상의 지혜가 필요할 땐 잠언을 하루 한 장씩 읽어도 좋아요. 이해가 안 되는 부분은 표시해 두었다가 목사님이나 믿음의 선배에게 물어보세요. 많이 읽는 것보다 매일 조금씩 꾸준히 읽는 게 훨씬 오래가요.",
+ r:"시 119:105 · 딤후 3:16"},
+
+/* 교회 생활 */
+{c:"church",d:1,q:"교회는 꼭 가야 해요? 혼자 믿으면 안 돼요?",
+ a:"신앙은 하나님과 나의 일대일 관계에서 시작하지만, 성경은 믿는 사람들을 한 몸의 지체라고 불러요. 숯불도 따로 떨어지면 금방 식지만 모여 있으면 오래 타듯, 신앙도 함께할 때 지켜지고 자라요. 히브리서는 “모이기를 폐하는 어떤 사람들의 습관과 같이 하지 말고 오직 권하여”라고 말해요. 교회는 건물이 아니라 함께 예배하고, 말씀을 배우고, 서로 돌보는 사람들의 공동체예요. 처음엔 부담 없이 예배 한 번, 소그룹 한 번부터 시작해도 충분해요.",
+ r:"고전 12:27 · 히 10:24-25 · 행 2:42"},
+{c:"church",d:2,q:"교회 사람들이 오히려 더 나빠 보여요.",
+ a:"그렇게 느끼게 된 데에는 실제로 상처받은 일이 있었을 수도 있어서, 먼저 그 마음이 이해돼요. 교회는 완벽한 사람들의 모임이 아니라, 하나님의 은혜가 필요하다고 인정한 사람들이 회복되어 가는 병원에 가까워요. 예수님도 겉과 속이 다른 종교인들을 누구보다 강하게 꾸짖으셨으니, 그런 모습에 실망하는 건 오히려 예수님의 기준에 가까운 반응이에요. 다만 신앙의 기준은 교회 사람들이 아니라 예수님이시고, 그분은 지금도 실망시키지 않으세요. 모든 교회가 같지는 않으니, 건강한 공동체를 천천히 찾아보는 것도 좋은 방법이에요.",
+ r:"마 23:27-28 · 롬 3:23 · 히 12:2"},
+{c:"church",d:1,q:"헌금은 왜 하고, 얼마나 해야 해요?",
+ a:"헌금은 하나님께 입장료를 내는 게 아니라, 내가 가진 모든 것이 하나님께 받은 선물이라는 감사의 고백이에요. 성경은 액수보다 마음을 보시며, “인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라”고 말해요. 예수님은 부자들의 큰 헌금보다 가난한 과부의 두 렙돈을 더 귀하게 보셨어요. 그래서 얼마를 해야 한다는 정답보다, 내 형편 안에서 기쁘게 드릴 수 있는 만큼 정하는 게 좋아요. 그리고 교회는 그 돈을 투명하게 써야 할 책임이 있어요.",
+ r:"고후 9:7 · 막 12:41-44 · 대상 29:14"},
+{c:"church",d:1,q:"주일은 왜 지켜요?",
+ a:"초대 교회는 예수님이 부활하신 날인 일요일, 곧 ‘주의 날’에 모여 예배했어요. 하나님은 엿새 동안 일하고 하루 쉬는 리듬을 사람에게 주셨고, 그 쉼은 짐이 아니라 선물이에요. 주일 예배는 한 주를 하나님께 맞추고, 지친 마음이 다시 채워지는 시간이에요. 일이나 사정으로 어려운 때도 있지만, 할 수 있는 한 이 시간을 지키려는 마음을 하나님은 기뻐하세요. 주일은 나를 묶는 규칙이 아니라 하나님이 주신 쉼과 회복의 약속이에요.",
+ r:"행 20:7 · 계 1:10 · 막 2:27"},
+{c:"church",d:2,q:"세례는 왜 받아요?",
+ a:"세례는 예수님이 직접 명령하신 것으로, 예수님을 믿고 따르는 사람이 공동체 안에서 받는 은혜의 표예요. 물에 잠기고 나오는 모습은 옛 사람이 예수님과 함께 죽고 새 생명으로 다시 사는 것을 보여 줘요. 결혼식에서 사랑을 공개적으로 약속하듯, 세례는 신앙을 하나님과 교회 앞에서 고백하는 귀한 순간이에요. 물을 뿌리는지 물에 잠기는지, 유아세례를 하는지는 교회마다 전통이 조금씩 달라요. 받고 싶다면 다니는 교회의 세례 교육부터 문의해 보세요.",
+ r:"마 28:19 · 롬 6:3-4 · 행 2:38"},
+{c:"church",d:2,q:"예배 때 아무 느낌이 없어요. 괜찮은 거예요?",
+ a:"괜찮아요, 감정은 날씨처럼 바뀌지만 하나님의 사랑은 계절이 바뀌어도 그대로예요. 예배는 내가 무언가를 느끼러 가는 공연이라기보다, 하나님께 마음을 드리는 시간이에요. 시편 기자들도 메마르고 하나님이 멀게 느껴지는 시간을 솔직하게 고백했어요. 그런 날에도 자리를 지키고 말씀을 듣는 것 자체가 믿음의 행동이에요. 꾸준함 속에서 어느 날 마음이 다시 뜨거워지는 경험을 하게 될 거예요.",
+ r:"시 42:5 · 애 3:22-23 · 히 13:8"},
+{c:"church",d:2,q:"술이나 담배는 하면 안 돼요?",
+ a:"성경은 술 자체보다 술에 취하는 것을 분명히 금하고, 대신 성령으로 충만하라고 권해요. 또 우리 몸은 하나님이 거하시는 성전이니, 몸을 해치는 습관을 조심하라고 말해요. 술에 대한 기준은 교단과 문화에 따라 차이가 있고, 한국 교회는 대체로 마시지 않는 쪽을 권해 왔어요. 기준을 정할 때는 “이것이 나와 다른 사람에게 덕이 되는가, 나를 지배하지는 않는가”를 물어보면 좋아요. 이미 끊기 어려운 습관이 있다면 혼자 싸우기보다 공동체와 전문가의 도움을 받는 것도 믿음이에요.",
+ r:"엡 5:18 · 고전 6:12, 19-20 · 고전 10:23"},
+
+/* 고통과 악 */
+{c:"pain",d:2,q:"하나님이 계시면 세상에 악은 왜 있어요?",
+ a:"이 질문은 믿는 사람에게도 가장 아픈 질문이라, 쉽게 답하지 않는 게 예의일 거예요. 성경은 하나님이 세상을 선하게 지으셨지만, 사람이 하나님을 떠나면서 악과 고통이 세상에 들어왔다고 말해요. 많은 신학자들은 사랑이 진짜 사랑이 되려면 선택의 자유가 필요했고, 그 자유가 잘못 쓰인 결과가 오늘의 아픔이라고 설명해요. 무엇보다 하나님은 멀리서 구경만 하지 않으시고, 예수님으로 직접 고통 한가운데 들어와 십자가를 지셨어요. 그리고 성경은 하나님이 마침내 모든 눈물을 닦아 주시고 악을 끝내실 날을 약속해요.",
+ r:"창 1:31 · 롬 5:12 · 계 21:4"},
+{c:"pain",d:1,q:"기도했는데 응답이 없어요.",
+ a:"하나님의 응답은 ‘예’뿐 아니라 ‘아니’나 ‘기다려’일 때도 있어요. 바울도 몸의 가시를 없애 달라고 세 번 기도했지만, 하나님은 “내 은혜가 네게 족하도다”라고 답하셨어요. 좋은 부모가 아이가 원하는 걸 다 주지 않듯, 하나님은 우리가 다 보지 못하는 것까지 보시고 가장 좋은 것을 주세요. 기도는 하나님을 내 뜻대로 움직이는 도구라기보다, 내 마음이 하나님께 맞춰져 가는 시간이기도 해요. 응답이 늦게 느껴질 때도 낙심하지 말고 계속 아뢰라고 예수님은 격려하셨어요.",
+ r:"고후 12:8-9 · 마 7:11 · 눅 18:1"},
+{c:"pain",d:2,q:"착한 사람에게 왜 나쁜 일이 생겨요?",
+ a:"성경의 욥기는 바로 이 질문을 다룬 책인데, 의로운 욥이 이유도 모른 채 큰 고난을 겪어요. 욥의 친구들은 “네가 죄를 지어서 그렇다”고 몰아붙였지만, 하나님은 오히려 그 친구들이 틀렸다고 하셨어요. 예수님도 날 때부터 눈먼 사람을 보시고, 그것이 누구의 죄 때문이 아니라고 하셨어요. 고난이 꼭 벌은 아니며, 무너진 세상에서는 착한 사람도 아플 수 있어요. 하나님은 고난의 이유를 다 설명해 주시지 않을 때도, 그 안에 함께하시고 결국 선으로 바꾸신다고 약속하세요.",
+ r:"욥 42:7 · 요 9:1-3 · 롬 8:28"},
+{c:"pain",d:3,q:"자연재해나 아이들의 고통은 어떻게 이해해야 해요?",
+ a:"이건 머리로 정리된 답보다 눈물이 먼저 필요한 질문이에요. 성경은 지금의 세상이 원래 하나님이 지으신 모습 그대로가 아니라, 피조물 전체가 함께 신음하며 회복을 기다리는 상태라고 말해요. 예수님도 친구 나사로의 죽음 앞에서 설명보다 먼저 우셨어요. 기독교는 모든 고통의 이유를 다 안다고 말하지 않지만, 하나님이 그 고통을 외면하지 않으시고 끝내 바로잡으실 것을 소망해요. 그래서 우리의 몫은 쉬운 답을 던지는 게 아니라, 아파하는 사람 곁에서 함께 울고 실제로 돕는 거예요.",
+ r:"롬 8:20-22 · 요 11:35 · 롬 12:15"},
+{c:"pain",d:2,q:"하나님은 왜 지금 당장 악을 없애지 않으세요?",
+ a:"성경은 하나님이 심판을 미루시는 이유를 ‘오래 참으심’이라고 설명해요. 만약 하나님이 오늘 모든 악을 한 번에 심판하신다면, 사실 우리 마음속 악도 함께 심판받아야 해요. 하나님의 기다림은 무관심이 아니라, 한 사람이라도 더 돌아오기를 바라시는 자비예요. 그렇다고 악을 그냥 두시는 건 아니고, 지금도 사람들의 양심과 공동체를 통해 악을 막으시며 마지막 날 완전한 정의를 이루실 거예요. 그래서 그리스도인은 그날을 기다리며 지금 여기서 선으로 악을 이기려 애써요.",
+ r:"벧후 3:9 · 롬 2:4 · 롬 12:21"},
+{c:"pain",d:1,q:"너무 힘들 때 하나님은 어디 계세요?",
+ a:"성경은 “여호와는 마음이 상한 자에게 가까이 하시고 중심에 통회하는 자를 구원하시는도다”라고 말해요. 예수님도 십자가에서 “나의 하나님, 나의 하나님, 어찌하여 나를 버리셨나이까”라고 부르짖으셨으니, 버려진 듯한 마음을 누구보다 잘 아세요. 그러니 힘든 마음을 꾸미지 말고 있는 그대로 하나님께 털어놓아도 괜찮아요. 하나님은 곁에 있는 사람들을 통해서도 위로하시니, 믿을 만한 사람에게 도움을 청하는 것도 잊지 마세요. 마음이 너무 무거워 견디기 어렵다면, 상담이나 전문가의 도움을 받는 것도 믿음이 약해서가 아니라 지혜로운 선택이에요.",
+ r:"시 34:18 · 마 27:46 · 마 11:28",
+ n:"지금 많이 위험하다고 느껴지면 혼자 버티지 말고 자살예방상담전화 109(24시간)에 연락하거나 주변 어른에게 꼭 알려 주세요."},
+
+/* 구원과 심판 */
+{c:"salv",d:1,q:"착하게 살면 천국 가는 거 아니에요?",
+ a:"기독교의 구원은 착한 일을 많이 해서 받는 상이 아니라, 하나님이 값없이 주시는 선물이에요. 아무리 착하게 살아도 하나님의 완전한 기준 앞에서는 누구도 스스로 충분하지 않기 때문이에요. 그래서 예수님이 우리가 갚을 수 없는 빚을 대신 갚아 주셨고, 우리는 그 은혜를 믿음으로 받아요. 그렇다고 선한 삶이 필요 없다는 뜻은 아니고, 은혜를 받은 사람은 감사해서 선하게 살아가게 돼요. 순서가 중요한데, 착해서 구원받는 게 아니라 구원받아서 착해지는 거예요.",
+ r:"엡 2:8-10 · 롬 3:23-24 · 딛 3:5"},
+{c:"salv",d:2,q:"예수님을 모르고 죽은 사람은 어떻게 돼요?",
+ a:"먼저 기억할 건, 하나님은 누구보다 공정하시고 자비로우신 분이라는 거예요. 아브라함도 “세상을 심판하시는 이가 공의를 행하실 것이 아니니이까”라고 고백했어요. 성경은 하나님이 자연과 양심을 통해 모든 사람에게 자신을 알리셨고, 각 사람이 받은 빛에 따라 공정하게 판단하신다고 말해요. 동시에 성경은 구원이 오직 예수 그리스도를 통해 온다고 분명히 말하는데, 복음을 듣지 못한 사람에게 그 은혜가 정확히 어떻게 적용되는지는 자세히 말하지 않아요. 그래서 그 판단은 공정하신 하나님께 맡기고, 우리는 아직 모르는 사람들에게 기쁜 소식을 전하는 일에 마음을 쓰면 돼요.",
+ r:"창 18:25 · 롬 1:20; 2:14-16 · 행 4:12"},
+{c:"salv",d:3,q:"지옥 갈 사람이 생길 걸 아시면서 왜 사람을 창조하셨어요?",
+ a:"성경은 하나님이 “아무도 멸망치 않고 다 회개하기에 이르기를” 원하신다고 분명히 말해요. 하나님은 사람을 로봇이 아니라 사랑을 주고받을 수 있는 인격으로 지으셨고, 진짜 사랑에는 거절할 수 있는 가능성도 함께 있어요. 하나님이 모든 것을 미리 아시는 것과 사람이 자기 선택에 책임을 지는 것이 어떻게 함께 가는지는, 교회 역사 속 신학자들도 다 설명하지 못한 신비예요. 다만 분명한 건, 하나님이 그 멸망을 막으시려고 가장 귀한 아들까지 보내셨다는 사실이에요. 하나님은 악인이 죽는 것조차 기뻐하지 않으시는 분이에요.",
+ r:"벧후 3:9 · 요 3:16 · 겔 33:11"},
+{c:"salv",d:2,q:"사랑의 하나님이 어떻게 지옥을 두세요?",
+ a:"사랑은 악을 그냥 덮어 주는 것이 아니에요. 아이를 해친 사람을 판사가 “괜찮다”며 풀어 준다면 그건 사랑이 아니라 불의이듯, 하나님의 사랑에는 정의가 함께 있어요. 성경은 지옥을 마귀와 그 사자들을 위해 예비된 곳이라 말하고, 끝까지 하나님을 거절한 사람이 하나님과 영원히 분리되는 상태로 그려요. 예수님이 지옥에 대해 자주 경고하신 것도 겁을 주시려는 게 아니라, 아무도 그곳에 가지 않기를 바라셨기 때문이에요. 그리고 그 길을 막기 위해 예수님이 직접 십자가에서 심판을 대신 받으셨어요.",
+ r:"마 25:41 · 살후 1:9 · 롬 5:8-9"},
+{c:"salv",d:2,q:"한 번 구원받으면 끝이에요?",
+ a:"이 질문은 교단마다 강조점이 조금 달라서, 성경이 함께 말하는 두 가지를 정직하게 같이 말씀드릴게요. 성경은 하나님이 구원하신 사람을 끝까지 붙드신다고 약속해요: “또 저희를 내 손에서 빼앗을 자가 없느니라.” 동시에 성경은 받은 구원을 가볍게 여기지 말고 “두렵고 떨림으로 너희 구원을 이루라”고도 말해요. 두 말씀이 함께 가리키는 건, 구원은 하나님의 은혜로 시작되고 그 은혜 안에 머무르며 살아가는 것이라는 사실이에요. 그러니 불안해하기보다 오늘도 예수님 손을 꼭 붙잡고 살아가면 돼요.",
+ r:"요 10:28 · 빌 1:6 · 빌 2:12"},
+{c:"salv",d:1,q:"죽기 직전에 믿어도 구원받아요? 불공평하지 않아요?",
+ a:"예수님 옆 십자가에 달린 강도는 죽기 직전에 예수님을 믿었고, 예수님은 “오늘 네가 나와 함께 낙원에 있으리라”고 하셨어요. 포도원 품꾼 비유처럼, 하나님의 은혜는 일한 만큼 주는 월급이 아니라 주인의 넉넉한 마음에서 나오는 선물이에요. 사실 일찍 믿은 사람도 자기가 잘해서가 아니라 은혜로 구원받았다는 점에서 똑같아요. 다만 ‘나중에 믿어야지’ 하고 미루는 건 위험한데, 우리는 내일을 장담할 수 없기 때문이에요. 그리고 하나님과 함께 사는 삶은 미뤄 둘 의무가 아니라, 하루라도 빨리 누리면 좋은 선물이에요.",
+ r:"눅 23:43 · 마 20:1-16 · 고후 6:2"},
+{c:"salv",d:1,q:"천국은 어떤 곳이에요?",
+ a:"천국은 무엇보다 하나님과 함께 사는 곳으로, 성경은 “하나님의 장막이 사람들과 함께 있으매”라고 말해요. 그곳에는 다시 눈물과 사망과 애통과 아픈 것이 없다고 성경은 약속해요. 구름 위에서 하프만 켜는 지루한 곳이 아니라, 하나님이 새롭게 하신 ‘새 하늘과 새 땅’, 곧 회복된 세상으로 그려져요. 성경은 그곳을 금길과 진주문 같은 아름다운 모습으로 보여 주는데, 핵심은 우리가 상상하는 가장 좋은 것보다 더 좋다는 거예요. 무엇보다 그곳의 중심에는 우리를 위해 목숨을 주신 예수님이 계세요.",
+ r:"계 21:1-4 · 고전 2:9 · 요 14:2-3"},
+
+/* 성경 */
+{c:"bible",d:1,q:"성경은 누가, 어떻게 썼어요?",
+ a:"성경은 약 1,500년에 걸쳐 왕, 목자, 어부, 의사, 세리 등 40여 명의 다양한 사람이 쓴 책들의 모음이에요. 개신교 성경은 구약 39권과 신약 27권, 모두 66권이고, 가톨릭은 구약에 몇 권을 더해 73권을 받아들여요. 이렇게 시대와 배경이 다른데도 창조, 타락, 구원, 회복이라는 하나의 큰 이야기로 이어지는 게 성경의 놀라운 점이에요. 기독교는 사람이 썼지만 하나님이 성령으로 감동하셔서 쓰게 하신 말씀이라고 믿어요. 그래서 성경은 하나님이 우리에게 보내신 사랑의 편지라고도 불려요.",
+ r:"딤후 3:16 · 벧후 1:21"},
+{c:"bible",d:2,q:"사람이 쓴 책인데 어떻게 하나님의 말씀이에요?",
+ a:"성경은 하나님이 사람의 언어와 개성, 시대를 사용해서 말씀하신 책이라고 이해하면 좋아요. 베드로는 성경의 예언이 사람의 뜻에서 나온 게 아니라 “성령의 감동하심을 입은 사람들이 하나님께 받아 말한 것”이라고 해요. 바울의 편지에는 바울다운 말투가, 요한의 글에는 요한다운 말투가 그대로 살아 있으면서도, 모두 하나의 메시지를 향해 가요. 예수님 자신도 구약을 하나님의 말씀으로 대하시고 자주 인용하셨어요. 무엇보다 성경을 진지하게 읽어 본 수많은 사람들이 그 말씀을 통해 삶이 바뀌는 경험을 해 왔어요.",
+ r:"벧후 1:21 · 마 5:18 · 히 4:12"},
+{c:"bible",d:2,q:"수천 년 동안 베껴 쓰면서 내용이 바뀌지 않았어요?",
+ a:"고대 문서 가운데 성경만큼 많은 사본이 남은 책은 없는데, 신약만 해도 그리스어 사본이 5,800개 넘게 목록에 올라 있어요. 사본이 많으면 서로 비교해서 원래 내용을 꽤 정확하게 찾아낼 수 있어요. 사본 사이의 차이는 대부분 철자나 어순 같은 작은 것이고, 의미가 있는 차이는 성경 번역본 각주에도 투명하게 표시되어 있어요. 1940년대 쿰란 동굴에서 발견된 사해사본의 이사야서는 그전까지 알려진 가장 오래된 사본보다 약 1,000년 앞선 것인데, 철자 차이 등은 있지만 내용은 대부분 그대로였어요. 그래서 오늘 우리가 읽는 성경은 처음 기록된 내용을 충실하게 전하고 있다고 볼 수 있어요.",
+ r:"사 40:8 · 벧전 1:25"},
+{c:"bible",d:3,q:"성경에 서로 맞지 않는 내용이 있지 않아요?",
+ a:"언뜻 달라 보이는 부분이 있는 건 사실이고, 예를 들어 네 복음서는 같은 사건을 조금씩 다르게 전하기도 해요. 하지만 같은 사고를 본 네 명의 목격자가 각자 기억나는 부분과 관심 있는 부분을 다르게 말하듯, 관점의 차이는 오히려 서로 말을 맞춘 증언이 아니라는 표시일 수 있어요. 고대의 기록은 꼭 시간 순서대로 쓰지 않고 주제별로 묶기도 해서, 문맥과 장르를 알고 읽으면 많은 부분이 자연스럽게 풀려요. 물론 아직 해석이 쉽지 않은 본문도 있고, 그걸 숨기지 않고 함께 고민하는 것이 정직한 태도예요. 중요한 건 그런 차이 속에서도 예수님의 죽음과 부활이라는 핵심 메시지는 한결같다는 점이에요.",
+ r:"눅 1:1-4 · 요 20:30-31"},
+{c:"bible",d:2,q:"성경을 다 문자 그대로 믿어야 해요?",
+ a:"성경은 한 종류의 글이 아니라 역사, 시, 지혜, 예언, 편지, 비유 같은 여러 장르가 모인 책이에요. 그래서 ‘글자 그대로’보다 ‘저자가 의도한 뜻 그대로’ 읽는 게 중요해요. 예를 들어 예수님이 “내가 문이니”라고 하신 건 진짜 나무 문이라는 뜻이 아니지만, 예수님이 십자가에 못 박히고 부활하셨다는 기록은 실제 역사로 전해진 거예요. 창세기 앞부분처럼 교회 안에서도 읽는 방식이 여러 가지인 본문도 있지만, 하나님이 창조주시라는 핵심 고백은 모두가 같아요. 잘 모를 땐 그 책이 어떤 장르인지, 처음 독자들은 어떻게 이해했을지부터 생각해 보세요.",
+ r:"요 10:9 · 딤후 2:15 · 고전 15:3-4"},
+{c:"bible",d:3,q:"구약의 하나님은 왜 사람들을 죽이셨어요? 신약의 하나님과 다른 분이에요?",
+ a:"구약과 신약의 하나님은 같은 분으로, 구약에도 “자비롭고 은혜롭고 노하기를 더디하고”라는 고백이 가득하고 신약에도 심판의 경고가 있어요. 가나안 정복 같은 본문은 하나님이 그 땅 사람들의 극심한 악, 예를 들어 아이를 제물로 바치는 일을 수백 년 동안 참으신 뒤 내리신 특정 시대의 심판으로 기록돼 있어요. 같은 기준으로 이스라엘도 악을 행했을 때 심판을 받았으니, 특정 민족만 편애하신 일은 아니었어요. 그래도 여전히 마음이 불편한 본문인 건 사실이고, 그 불편함을 숨기지 않고 질문해도 괜찮아요. 그리고 성경 전체의 이야기는, 결국 하나님이 그 심판을 십자가에서 스스로 짊어지시는 데까지 이어져요.",
+ r:"출 34:6 · 창 15:16 · 레 18:21-25 · 겔 33:11"},
+{c:"bible",d:2,q:"왜 하필 이 책들만 성경이에요? 누가 정했어요?",
+ a:"교회가 어느 날 회의를 열어 성경을 ‘만든’ 게 아니라, 처음부터 사도들의 가르침으로 권위 있게 읽히던 책들을 확인하고 ‘인정한’ 거예요. 기준은 사도나 그 가까운 사람의 증언인지, 교회의 신앙과 일치하는지, 여러 지역 교회에서 두루 읽혔는지 같은 것들이었어요. 367년 아타나시우스가 쓴 편지에 오늘날과 같은 신약 27권 목록이 나오고, 4세기 말 여러 교회 회의가 이를 확인했어요. 흔히 325년 니케아 공의회에서 성경을 정했다고 알려져 있지만, 그 회의는 성경 목록을 정한 회의가 아니었어요. 구약 목록은 개신교와 가톨릭 사이에 차이가 있지만, 신약 27권은 모두 같아요.",
+ r:"벧후 3:15-16 · 살전 2:13"},
+
+/* 예수님과 역사 */
+{c:"jesus",d:1,q:"예수님이 실제로 있었던 사람이에요?",
+ a:"네, 기독교를 믿지 않는 학자들을 포함해 오늘날 고대사를 연구하는 학자 대부분은 예수님이 실제 인물이었다는 데 동의해요. 신약성경 밖에서도 로마 역사가 타키투스가 116년쯤 쓴 「연대기」에 그리스도가 빌라도에게 처형당했다는 기록이 있어요. 유대 역사가 요세푸스도 1세기 말에 쓴 책에서 ‘그리스도라 불리는 예수의 형제 야고보’를 언급했어요. 이들은 기독교에 호의적이지 않았던 사람들이라 오히려 더 객관적인 증거가 돼요. 그래서 학계의 논쟁은 ‘예수가 있었느냐’보다 ‘예수가 누구였느냐’에 있어요.",
+ r:"눅 3:1-2 · 고전 15:3-8"},
+{c:"jesus",d:2,q:"성경 말고 예수님에 대한 기록이 또 있어요?",
+ a:"네, 1~2세기 비기독교 기록에도 예수님과 초대 교회의 흔적이 남아 있어요. 타키투스는 그리스도가 티베리우스 황제 때 빌라도에게 처형되었다고 썼고, 소 플리니우스는 112년쯤 트라야누스 황제에게 보낸 편지에서 그리스도인들이 정해진 날 모여 그리스도를 신처럼 찬송한다고 보고했어요. 요세푸스의 「유대 고대사」에는 예수님 이야기가 두 번 나오는데, 그중 한 곳에는 후대 그리스도인이 덧붙인 문장이 섞였다고 보는 학자가 많지만 바탕은 원래 기록으로 보는 학자도 많아요. 이 밖에 수에토니우스 같은 로마 작가도 초기 그리스도인들에 대한 기록을 남겼어요. 이 기록들은 예수님이 실제로 살았고, 십자가에 달렸고, 아주 이른 시기부터 하나님처럼 경배받았다는 점을 보여 줘요.",
+ r:"행 26:26"},
+{c:"jesus",d:2,q:"복음서는 믿을 만한 기록이에요?",
+ a:"복음서는 예수님이 돌아가신 뒤 수십 년 안에, 그러니까 직접 본 증인들이 아직 살아 있던 시기에 기록됐어요. 그래서 꾸며낸 이야기가 있었다면 증인들이 바로 반박할 수 있는 환경이었어요. 복음서에 나오는 인물과 장소들은 고고학으로 여러 번 확인됐는데, 예를 들어 1961년 가이사랴에서 본디오 빌라도의 이름이 새겨진 돌이, 1990년에는 대제사장 가야바 집안의 것으로 보이는 유골함이 발견됐어요. 또 복음서는 제자들이 겁먹고 도망친 일이나 여자들이 부활의 첫 증인이었다는 것처럼, 당시로서는 불리한 내용까지 그대로 담고 있어요. 지어낸 이야기라면 굳이 넣지 않았을 내용이라, 역사가들은 이런 점을 믿을 만하다는 표시로 봐요.",
+ r:"눅 1:1-4 · 요 19:35 · 벧후 1:16"},
+{c:"jesus",d:3,q:"부활을 역사적으로 믿을 근거가 있어요?",
+ a:"기독교를 믿지 않는 학자들도 대체로 인정하는 사실들이 있는데, 예수님이 십자가에서 죽으셨고, 제자들이 부활한 예수님을 만났다고 진심으로 확신했으며, 교회를 핍박하던 바울과 예수님을 믿지 않던 동생 야고보까지 돌아섰다는 거예요. 고린도전서 15장 3~8절의 고백은 많은 학자들이 사건 뒤 몇 년 안에 생긴 것으로 보는데, 그때 이미 오백여 명이 부활하신 예수님을 보았다고 말해요. 제자들은 이 고백 때문에 박해와 죽음을 당했는데, 자기가 지어낸 거짓말을 위해 목숨을 거는 사람은 드물어요. 시신을 훔쳤다거나 환각을 봤다는 다른 설명들은 이 사실들을 한꺼번에 설명하지 못하는 약점이 있어요. 그래서 그리스도인들은 부활이 증명 공식은 아니어도, 증거를 살펴보고 내릴 수 있는 가장 합리적인 판단이라고 말해요.",
+ r:"고전 15:3-8 · 행 2:32 · 요 20:27-29"},
+{c:"jesus",d:2,q:"예수님이 스스로 하나님이라고 하셨어요?",
+ a:"예수님은 “내가 하나님이다”라는 문장보다, 하나님만 하실 수 있는 일을 직접 하시는 방식으로 자신을 드러내셨어요. 예를 들어 예수님이 사람의 죄를 용서하시자, 율법학자들은 “오직 하나님 한 분 외에는 누가 능히 죄를 사하겠느냐”며 반발했어요. 또 “아브라함이 나기 전부터 내가 있느니라”, “나와 아버지는 하나이니라”라고 하셨을 때 사람들은 돌을 들어 치려 했어요. 부활 후 도마가 “나의 주시며 나의 하나님이시니이다”라고 고백했을 때도 예수님은 그 고백을 받으셨어요. 그래서 예수님은 그저 좋은 선생님으로만 남겨 두기 어려운 분이고, 우리는 그 주장을 어떻게 받아들일지 선택하게 돼요.",
+ r:"막 2:5-7 · 요 8:58 · 요 10:30 · 요 20:28"},
+{c:"jesus",d:3,q:"예수님 이야기는 다른 신화를 베낀 거 아니에요?",
+ a:"인터넷에는 예수님 이야기가 이집트의 호루스나 페르시아의 미트라 신화를 베꼈다는 주장이 돌아다녀요. 하지만 ‘12월 25일 처녀 탄생, 12제자, 부활’ 같은 공통점은 실제 고대 자료를 확인해 보면 대부분 근거가 없거나 크게 부풀려진 것들이에요. 또 신화는 대개 막연한 옛날을 배경으로 하지만, 복음서는 “디베료 가이사가 위에 있은 지 열다섯 해”처럼 구체적인 시대와 장소, 실제 인물을 밝혀요. 그래서 기독교를 믿지 않는 주류 학자들도 이 ‘베끼기 이론’은 거의 받아들이지 않아요. 무엇보다 첫 그리스도인들은 유대교 배경이라 이방 신화를 섞는 일을 가장 꺼렸던 사람들이었어요.",
+ r:"눅 3:1-2 · 벧후 1:16"},
+{c:"jesus",d:2,q:"예수님은 왜 십자가에서 죽으셔야 했어요?",
+ a:"성경은 죄의 결과가 하나님과의 분리, 곧 죽음이라고 말해요. 하나님은 죄를 못 본 척하실 수 없을 만큼 의로우시고, 동시에 죄인을 포기하실 수 없을 만큼 사랑이 크신 분이에요. 십자가는 그 정의와 사랑이 만나는 곳으로, 예수님이 우리가 받아야 할 대가를 대신 지셨어요. 이사야는 이것을 “그가 찔림은 우리의 허물을 인함이요”라고 미리 노래했어요. 그리고 이야기는 죽음에서 끝나지 않고, 사흘 만의 부활로 죽음을 이기신 승리로 이어져요.",
+ r:"롬 6:23 · 사 53:5 · 롬 5:8"},
+
+/* 과학과 신앙 */
+{c:"sci",d:1,q:"과학을 믿으면 하나님은 못 믿어요?",
+ a:"꼭 그렇지 않아요, 근대 과학을 연 케플러, 뉴턴, 파스칼, 패러데이, 유전학의 아버지 멘델 같은 사람들 상당수가 신앙인이었어요. 그들은 하나님이 질서 있게 만드신 세상이라면 그 질서를 연구할 수 있다고 믿었어요. 오늘날에도 인간 게놈 프로젝트를 이끈 프랜시스 콜린스처럼 신앙을 가진 과학자들이 많아요. 과학은 세상이 ‘어떻게’ 움직이는지를, 성경은 세상이 ‘누구에 의해, 왜’ 있는지를 주로 말해 줘요. 그래서 둘은 서로 싸우기보다, 같은 세상을 서로 다른 질문으로 비추는 두 개의 빛에 가까워요.",
+ r:"시 19:1 · 롬 1:20"},
+{c:"sci",d:2,q:"진화론이 맞으면 성경은 틀린 거예요?",
+ a:"이 주제는 교회 안에서도 생각이 여러 갈래라서, 한 가지 답을 정답처럼 말하기는 조심스러워요. 창세기를 비교적 문자적으로 읽는 ‘젊은 지구 창조론’, 긴 시간을 인정하는 ‘오래된 지구 창조론’, 하나님이 진화의 과정을 사용하셨다고 보는 ‘진화적 창조론’ 등을 모두 성실한 그리스도인들이 지지하고 있어요. 하지만 하나님이 창조주시고, 사람은 하나님의 형상으로 지음받았으며, 세상은 의미 없는 우연의 산물이 아니라는 고백은 모두가 같아요. 창세기 1장이 가장 말하고 싶은 것도 ‘얼마나 걸렸나’보다 ‘누가, 왜 지으셨나’예요. 이 질문 때문에 신앙의 문턱 앞에서 멈출 필요는 없어요.",
+ r:"창 1:1, 27 · 히 11:3"},
+{c:"sci",d:2,q:"우주는 어떻게 시작됐어요? 빅뱅이면 하나님은 필요 없어요?",
+ a:"현대 우주론은 우주가 약 138억 년 전 아주 뜨겁고 밀도가 높은 상태에서 시작해 팽창해 왔다고 설명해요. 흥미롭게도 이 이론의 토대를 처음 제안한 사람 가운데 하나인 조르주 르메트르는 벨기에의 가톨릭 신부이자 물리학자였어요. 빅뱅 이론은 우주에 ‘시작’이 있었다는 걸 보여 주는데, 시작이 있는 것에는 그 원인이 무엇인지 묻게 돼요. 성경의 첫 문장 “태초에 하나님이 천지를 창조하시니라”는 바로 그 질문에 대한 답이에요. 과학은 시작 이후의 과정을 설명하고, 신앙은 왜 아무것도 없지 않고 무언가가 있는지를 묻는다는 점에서 서로를 보완해요.",
+ r:"창 1:1 · 히 11:3 · 시 33:6"},
+{c:"sci",d:3,q:"우주가 생명을 위해 ‘미세조정’되어 있다는 게 무슨 뜻이에요?",
+ a:"중력, 전자기력 같은 우주의 기본 힘과 물리 상수들이 지금 값에서 조금만 달랐어도, 별이나 원자나 생명이 생겨날 수 없었다는 관찰을 ‘미세조정’이라고 불러요. 이 사실 자체는 신앙과 상관없이 많은 물리학자들이 인정하는 부분이에요. 이걸 설명하는 방법으로는, 누군가 생명을 위해 정교하게 설계했다는 생각과, 셀 수 없이 많은 우주가 있어서 우리는 우연히 맞아떨어진 우주에 산다는 ‘다중우주’ 가설 등이 있어요. 다중우주는 아직 관측으로 확인된 것이 아니라서, 많은 사람들이 미세조정을 설계자를 가리키는 표지판으로 바라봐요. 다만 이것은 하나님을 수학처럼 증명하는 공식이라기보다, 믿음이 이성적으로도 충분히 타당하다는 걸 보여 주는 하나의 단서예요.",
+ r:"시 19:1 · 렘 33:25"},
+{c:"sci",d:2,q:"기적은 과학적으로 불가능하지 않아요?",
+ a:"과학은 자연이 정해진 법칙대로 움직일 때 무슨 일이 일어나는지를 연구하는 방법이에요. 기적은 그 법칙을 만드신 분이 특별한 목적으로 개입하시는 일이라서, 과학의 방법만으로는 ‘있다, 없다’를 판단하기 어려워요. 당구공이 규칙대로 구르다가 누군가 손으로 집어 올리면, 그건 물리법칙이 깨진 게 아니라 새로운 원인이 더해진 것과 비슷해요. 그래서 진짜 질문은 ‘기적이 가능한가’보다 ‘하나님이 계신가’예요. 하나님이 계시다면 기적은 가능하고, 특히 예수님의 부활은 역사적 증거로 따져볼 수 있는 기적이에요.",
+ r:"요 20:30-31 · 고전 15:14"},
+{c:"sci",d:1,q:"공룡은 성경에 나와요?",
+ a:"성경은 과학 백과사전이 아니라서 ‘공룡’이라는 이름은 나오지 않아요. 욥기 40장의 ‘베헤못’이나 41장의 ‘리워야단’을 공룡과 연결하는 사람들도 있지만, 하마나 악어 같은 동물, 또는 고대의 시적 표현으로 보는 해석도 많아요. 공룡이 살았던 시기를 어떻게 볼지도 교회 안에서 생각이 조금씩 달라요. 그래도 분명한 건, 공룡을 포함한 모든 생물이 하나님의 창조 안에 있다는 거예요. 공룡 화석을 보며 “하나님 상상력 정말 대단하시다”라고 감탄해도 충분해요.",
+ r:"창 1:24-25 · 욥 40:15-19"},
+
+/* 다른 종교·교파 */
+{c:"relig",d:2,q:"종교는 여러 개인데 왜 기독교만 진리라고 해요?",
+ a:"모든 종교가 ‘착하게 살자’는 비슷한 말을 하는 것처럼 보여도, 신은 누구인지, 사람의 문제는 무엇인지, 구원은 어떻게 오는지 같은 핵심에서는 서로 다른 주장을 해요. 서로 반대되는 주장이 동시에 모두 참일 수는 없으니, 어떤 주장이 참인지 살펴보는 게 오히려 모든 종교를 진지하게 대하는 태도예요. 기독교의 독특한 점은 사람이 노력해서 신에게 올라가는 길이 아니라, 하나님이 사람이 되어 찾아오셨다는 은혜의 이야기라는 거예요. 또 기독교는 예수님의 부활이라는, 역사 속에서 따져 볼 수 있는 사건에 자신의 진실성을 걸었어요. 그래서 다른 종교를 가진 사람들을 존중하면서도, 예수님이 “내가 곧 길이요 진리요 생명이니”라고 하신 말씀을 진지하게 살펴보자고 권해요.",
+ r:"요 14:6 · 행 4:12 · 고전 15:14"},
+{c:"relig",d:1,q:"가톨릭(천주교)과 개신교는 뭐가 달라요?",
+ a:"둘은 삼위일체 하나님, 예수님의 신성과 인성, 십자가와 부활, 사도신경 같은 기독교의 핵심 고백을 함께 가지고 있어요. 1517년 마르틴 루터의 종교개혁을 계기로 서방 교회가 갈라졌고, 개신교는 ‘오직 성경, 오직 은혜, 오직 믿음’을 강조해 왔어요. 가톨릭은 성경과 함께 교회의 전통과 교황의 가르침에도 권위를 두고, 성사를 일곱 가지로 지키며, 마리아와 성인들을 공경해요. 성경 목록에서도 가톨릭은 구약에 몇 권을 더 포함해요. 차이는 정직하게 알되, 같은 예수님을 고백하는 부분은 존중하는 게 좋아요.",
+ r:"엡 4:4-6 · 요 17:21"},
+{c:"relig",d:2,q:"가톨릭 신자도 천국에 가요?",
+ a:"천국은 어느 교단에 이름이 올라 있느냐가 아니라, 예수 그리스도를 구원자로 믿고 그분의 은혜를 의지하느냐로 가는 곳이에요. 이 점에서 개신교와 가톨릭은 모두 예수님 외에 다른 구원자가 없다고 고백해요. 다만 은혜와 믿음과 행위가 어떤 관계인지에 대해서는 두 전통 사이에 실제적인 차이가 있어서, 그 부분은 각자 성경으로 진지하게 살펴볼 필요가 있어요. 한 사람의 마음 중심과 구원을 최종적으로 판단하시는 분은 하나님이세요. 그러니 다른 사람을 판단하기보다, 나 자신이 예수님을 붙들고 있는지를 먼저 돌아보면 좋아요.",
+ r:"요 3:16 · 딤전 2:5 · 삼상 16:7"},
+{c:"relig",d:2,q:"이단은 어떻게 구별해요?",
+ a:"가장 중요한 기준은 ‘예수님이 누구시냐’로, 예수님이 참 하나님이시자 참 사람이신지, 구원이 오직 예수님의 십자가와 부활로 오는지를 보세요. 성경 말고 새로운 계시를 주장하거나, 특정 사람을 재림 예수나 보혜사처럼 높이면 크게 조심해야 해요. 처음에 교회 이름이나 정체를 숨기고 성경공부나 설문조사로 다가오는 경우가 많아요. 가족이나 다니던 교회와 멀어지게 하거나, 정해진 날짜의 종말을 말하며 불안을 키우는 것도 위험 신호예요. 헷갈리는 모임에 초대받았다면 혼자 판단하지 말고, 꼭 다니는 교회 목회자에게 먼저 물어보세요.",
+ r:"요일 4:1-3 · 갈 1:8 · 마 24:23-24"},
+{c:"relig",d:1,q:"다른 종교에도 좋은 가르침이 많은데요?",
+ a:"맞아요, 하나님은 모든 사람의 마음에 양심을 주셔서 다른 종교와 문화에도 선하고 지혜로운 가르침이 있어요. 그리스도인은 그런 가르침을 무시하거나 깎아내릴 필요가 없어요. 다만 기독교는 ‘무엇이 좋은 삶인가’뿐 아니라 ‘좋은 삶을 다 살아 내지 못하는 나는 어떻게 회복되는가’에 답하는데, 그 답이 사람의 노력이 아니라 예수님의 은혜라는 점이 달라요. 좋은 가르침은 길을 보여 주지만, 예수님은 직접 그 길이 되어 우리를 데려가신다고 말씀하세요. 그래서 다른 종교인을 존중하고 사랑하면서, 내가 만난 예수님을 자연스럽게 나누면 돼요.",
+ r:"롬 2:14-15 · 요 14:6 · 벧전 3:15"},
+{c:"relig",d:1,q:"장로교, 감리교, 침례교… 교단은 왜 이렇게 많아요?",
+ a:"교단은 성경을 해석하는 강조점, 교회를 운영하는 방식, 세례 방식 같은 차이로 생겨났어요. 예를 들어 장로교는 칼뱅의 전통에서, 감리교는 존 웨슬리의 운동에서, 침례교는 믿는 사람의 침례를 강조한 흐름에서 시작됐어요. 겉으로는 많아 보여도, 건강한 교단들은 사도신경으로 고백되는 핵심 신앙을 함께 가지고 있어요. 한 가족 안에서도 성격과 스타일이 다르듯, 표현 방식이 다를 뿐 같은 예수님을 따르는 형제자매예요. 교단 이름보다 예수님과 성경을 중심에 두고 사랑으로 서로 섬기는 교회인지가 더 중요해요.",
+ r:"엡 4:3-6 · 요 13:35"},
+{c:"relig",d:3,q:"기독교가 역사에서 저지른 잘못은요? 십자군 같은 거요.",
+ a:"십자군 전쟁이나 종교의 이름으로 행해진 폭력은 그리스도인이 정직하게 인정하고 회개해야 할 역사예요. 다만 그런 일이 잘못이라고 판단하는 기준 자체가 “원수를 사랑하라”는 예수님의 가르침이라는 점도 생각해 볼 만해요. 같은 역사 속에서 그리스도인들은 병원과 학교를 세우고, 윌리엄 윌버포스처럼 노예무역 폐지에 평생을 바치기도 했어요. 한국에서도 1880년대 선교사들이 세운 제중원, 배재학당, 이화학당이 근대 의료와 교육의 문을 열었어요. 기독교의 진리는 그리스도인의 완벽함이 아니라 예수님께 달려 있고, 우리는 그분을 닮아 가는 중이에요.",
+ r:"마 5:44 · 요일 1:9 · 미 6:8"},
+
+/* 철학과 질문 */
+{c:"phil",d:2,q:"하나님이 계신다는 증거가 있어요?",
+ a:"하나님은 실험실에서 재는 물질이 아니라서, 수학 공식처럼 증명하기보다 여러 단서가 한 방향을 가리키는지를 살펴보는 게 맞아요. 우주에 시작이 있었다는 것, 생명을 위해 정교하게 맞춰진 우주의 질서, 누구나 느끼는 옳고 그름의 감각, 의미와 영원을 향한 마음의 갈망이 그런 단서들이에요. 이 단서들은 하나하나보다 퍼즐 조각처럼 모였을 때 더 설득력이 커져요. 무엇보다 기독교는 하나님이 직접 사람이 되어 역사 속에 오셨다고 말하니, 예수님의 삶과 부활을 살펴보는 게 가장 구체적인 길이에요. 그리고 성경은 전심으로 하나님을 찾는 사람에게 만나 주신다고 약속해요.",
+ r:"롬 1:20 · 시 19:1 · 렘 29:13"},
+{c:"phil",d:1,q:"그럼 하나님은 누가 만들었어요?",
+ a:"좋은 질문인데, 이 질문은 하나님도 다른 것들처럼 ‘만들어진 존재’라는 전제를 깔고 있어요. 시작이 있는 것에는 원인이 필요하지만, 성경이 말하는 하나님은 시작 없이 영원히 스스로 계신 분이에요. 하나님은 모세에게 자신을 “나는 스스로 있는 자니라”라고 소개하셨어요. 원인을 끝없이 거슬러 올라갈 수는 없기 때문에, 어딘가에는 만들어지지 않은 첫 원인이 있어야 한다고 많은 철학자들이 말해요. 기독교는 그 첫 원인이 차가운 법칙이 아니라 우리를 사랑하시는 인격적인 하나님이라고 고백해요.",
+ r:"출 3:14 · 시 90:2 · 요 1:1-3"},
+{c:"phil",d:3,q:"삼위일체는 1+1+1=3인데 어떻게 하나예요?",
+ a:"삼위일체는 하나님이 세 분이라는 뜻이 아니라, 한 분 하나님이 성부, 성자, 성령 세 위격으로 영원히 계신다는 고백이에요. 이건 덧셈 문제라기보다 하나님의 존재 방식에 관한 신비라서, 사람의 말로 완벽히 설명할 수는 없어요. 물이 얼음, 물, 수증기로 바뀐다는 비유는 이해를 돕지만, 한 분이 세 모습으로 번갈아 나타난다는 오해를 줄 수 있어서 교회는 조심스럽게 써요. 성경은 예수님이 세례받으실 때 성령이 임하시고 아버지의 음성이 들리는 장면처럼 세 위격을 함께 보여 줘요. 그래서 하나님은 영원 전부터 혼자가 아니라 사랑의 관계 안에 계신 분이고, “하나님은 사랑이심이라”는 말씀이 더 깊이 이해돼요.",
+ r:"마 3:16-17 · 마 28:19 · 고후 13:13 · 요일 4:8"},
+{c:"phil",d:2,q:"하나님 없이도 착하게 살 수 있잖아요?",
+ a:"맞아요, 믿지 않는 사람도 얼마든지 정직하고 친절하게 살 수 있고, 성경도 하나님이 모든 사람에게 양심을 주셨다고 말해요. 그런데 더 깊은 질문은 ‘착하게 살 수 있나’가 아니라 ‘무엇이 착한 건지, 그 기준은 어디서 오나’예요. 아이를 학대하는 일이 시대와 문화를 넘어 잘못이라고 느끼는 것처럼, 우리는 사람이 정한 규칙 이상의 옳고 그름을 느껴요. 기독교는 그 기준이 선하신 하나님의 성품에서 나온다고 설명해요. 그래서 양심의 소리는 하나님을 모르는 사람 안에서도 하나님을 가리키는 작은 표지판일 수 있어요.",
+ r:"롬 2:14-15 · 미 6:8"},
+{c:"phil",d:3,q:"하나님이 모든 걸 정해 놓으셨다면 제 자유의지는요?",
+ a:"성경은 하나님이 모든 것을 다스리신다는 것과 사람이 자기 선택에 책임이 있다는 것을 둘 다 분명히 말해요. 이 둘이 어떻게 맞물리는지는 교회 역사 속 신학자들 사이에서도 강조점이 달라서, 오랫동안 토론되어 온 주제예요. 중요한 건 성경이 둘 중 하나를 버리라고 하지 않는다는 점이에요. 그래서 그리스도인은 하나님의 다스리심을 믿기에 불안해하지 않고, 동시에 내 선택이 중요하기에 오늘을 성실하게 살아요. 하나님은 우리를 꼭두각시가 아니라 사랑으로 응답하는 자녀로 대하세요.",
+ r:"엡 1:11 · 수 24:15 · 빌 2:12-13"},
+{c:"phil",d:2,q:"하나님은 왜 눈에 보이게 나타나지 않으세요?",
+ a:"하나님이 하늘에 거대한 모습으로 나타나시면 누구도 거부할 수 없겠지만, 그건 사랑이라기보다 압도에 가까울 거예요. 파스칼은 하나님이 보기를 원하는 사람에게는 충분한 빛을, 그렇지 않은 사람에게는 충분한 어둠을 주셨다고 말했어요. 실제로 출애굽 때 홍해가 갈라지는 걸 본 사람들도 금세 금송아지를 만들었으니, 보는 것이 곧 믿음은 아니에요. 그리고 기독교는 하나님이 이미 가장 분명하게 보이는 방법으로, 곧 예수님이라는 사람으로 오셨다고 말해요. 지금은 성경과 공동체, 그리고 마음에 주시는 성령을 통해 우리를 조용히 부르고 계세요.",
+ r:"요 1:18 · 요 14:9 · 요 20:29"},
+{c:"phil",d:3,q:"인생의 의미는 어디서 와요? 그냥 우연히 생긴 거면요?",
+ a:"만약 우리가 오직 우연의 산물이라면, 인생의 궁극적인 의미는 결국 각자 정하기 나름이 돼요. 기독교는 사람이 하나님의 형상대로, 목적을 가지고 지어졌다고 말해요. 그래서 의미는 내가 애써 만들어 내야 하는 것이 아니라, 나를 지으신 분 안에서 발견하는 거예요. 아우구스티누스는 “주께서 우리를 주님을 향하여 지으셨으므로, 우리 마음은 주님 안에서 쉬기까지 쉼이 없습니다”라고 고백했어요. 버거운 마음이 쉼을 얻는 곳, 그곳이 바로 “내게로 오라”고 부르신 예수님이세요.",
+ r:"창 1:27 · 엡 2:10 · 마 11:28"},
+{c:"phil",d:2,q:"믿음은 그냥 맹목적인 것 아니에요?",
+ a:"성경이 말하는 믿음은 증거를 무시하는 게 아니라, 믿을 만한 근거 위에서 신뢰하는 거예요. 누가는 복음서를 쓰기 전에 모든 일을 “근원부터 자세히 미루어” 살폈다고 말하고, 바울은 부활한 예수님을 본 증인들이 “지금까지 태반이나 살아 있고”라고 썼어요. 우리도 의사의 처방이나 비행기 조종사를 믿는 것처럼, 일상에서 근거 있는 신뢰로 살아가요. 성경은 오히려 “범사에 헤아려 좋은 것을 취하고”라며 따져 보라고 권해요. 믿음은 이성을 넘어설 수는 있어도, 이성을 버리라고 하지는 않아요.",
+ r:"눅 1:1-4 · 고전 15:6 · 살전 5:21"}
+];
+
+/* ===== 믿음의 선배 한마디 ===== */
+const QTCAT=[
+  ["rest","🛋️","쉼과 소망"],
+  ["pray","🙏","기도"],
+  ["word","📖","말씀"],
+  ["faith","✨","믿음"],
+  ["mission","🌏","전도와 선교"],
+  ["comfort","🌧️","고난과 위로"],
+  ["love","❤️","사랑과 섬김"],
+  ["life","🌿","겸손과 삶"]
+];
+const QUOTES=[
+{c:"rest",t:"주께서 우리를 주님을 향하여 지으셨으므로, 우리 마음은 주님 안에서 쉬기까지 쉼이 없습니다.",w:"아우구스티누스",y:"354–430",s:"「고백록」 1권"},
+{c:"rest",t:"사람의 제일 되는 목적은 하나님을 영화롭게 하고, 영원토록 그를 즐거워하는 것이다.",w:"웨스트민스터 소요리문답",y:"1647",s:"제1문"},
+{c:"rest",t:"무엇보다 가장 좋은 것은, 하나님이 우리와 함께 계신다는 것이다.",w:"존 웨슬리",y:"1703–1791",s:"세상을 떠나며 남긴 말"},
+
+{c:"pray",t:"기도는 더 큰 일을 위한 준비가 아니다. 기도가 바로 더 큰 일이다.",w:"오스왈드 챔버스",y:"1874–1917",s:"「주님은 나의 최고봉」"},
+{c:"pray",t:"기도는 영혼의 방패요, 하나님께 드리는 제물이요, 사탄에게는 채찍이다.",w:"존 번연",y:"1628–1688",s:"기도에 관한 글"},
+{c:"pray",t:"내게는 일하는 시간과 기도하는 시간이 다르지 않다. 여러 사람이 한꺼번에 이것저것 찾는 시끄러운 부엌에서도, 성찬 앞에 무릎 꿇은 것처럼 고요히 하나님을 모신다.",w:"로렌스 형제",y:"1614?–1691",s:"「하나님의 임재 연습」"},
+{c:"pray",t:"교회는 더 나은 방법을 찾고 있지만, 하나님은 더 나은 사람을 찾고 계신다.",w:"E. M. 바운즈",y:"1835–1913",s:"「기도의 능력」"},
+
+{c:"word",t:"성경을 모르는 것은 그리스도를 모르는 것이다.",w:"히에로니무스",y:"347?–420",s:"「이사야 주석」 서문"},
+{c:"word",t:"집어 들고 읽어라, 집어 들고 읽어라.",w:"아우구스티누스",y:"354–430",s:"「고백록」 8권",n:"정원에서 이 노랫소리를 듣고 성경을 펼쳐 읽은 로마서 13장이 그의 삶을 바꿨어요."},
+{c:"word",t:"어떤 값을 치르더라도 하나님의 책을 주소서. 나를 ‘한 책의 사람’이 되게 하소서.",w:"존 웨슬리",y:"1703–1791",s:"「설교집」 서문 (1746)"},
+{c:"word",t:"나는 내 마음이 이상하게 뜨거워지는 것을 느꼈다.",w:"존 웨슬리",y:"1703–1791",s:"1738년 5월 24일 일기",n:"모임에서 누군가 루터의 「로마서 서문」을 읽는 것을 듣던 중이었어요."},
+{c:"word",t:"눈이 흐린 사람이 안경을 쓰면 글자를 또렷이 읽듯, 성경은 흩어져 있던 하나님에 대한 지식을 모아 참 하나님을 분명히 보여 준다.",w:"장 칼뱅",y:"1509–1564",s:"「기독교 강요」 1권 6장"},
+
+{c:"faith",t:"믿음은 하나님의 은혜에 대한 살아 있고 대담한 신뢰다. 너무나 확실해서 그것을 위해 천 번이라도 목숨을 걸 수 있을 만큼.",w:"마르틴 루터",y:"1483–1546",s:"「로마서 서문」 (1522)"},
+{c:"faith",t:"믿음은 보지 못하는 것을 믿는 것이고, 그 믿음의 상은 믿은 것을 보게 되는 것이다.",w:"아우구스티누스",y:"354–430",s:"설교"},
+{c:"faith",t:"큰 믿음이 필요한 것이 아니라, 큰 하나님을 믿는 믿음이 필요하다.",w:"허드슨 테일러",y:"1832–1905",s:"중국 선교사"},
+{c:"faith",t:"마음은 이성이 알지 못하는 이유들을 가지고 있다.",w:"블레즈 파스칼",y:"1623–1662",s:"「팡세」"},
+
+{c:"mission",t:"하나님께 위대한 일을 기대하라. 하나님을 위해 위대한 일을 시도하라.",w:"윌리엄 캐리",y:"1761–1834",s:"1792년 설교"},
+{c:"mission",t:"천 파운드가 있다면 중국에 주겠고, 천 개의 목숨이 있다면 중국에 드리겠다. 아니, 중국이 아니라 그리스도께!",w:"허드슨 테일러",y:"1832–1905",s:"1860년, 여동생에게 보낸 편지"},
+{c:"mission",t:"하나님의 방법으로 하는 하나님의 일에는 하나님의 공급이 끊이지 않는다.",w:"허드슨 테일러",y:"1832–1905",s:"중국내지선교회 설립자"},
+{c:"mission",t:"이제 나를 하나님을 위해 다 타오르게 하소서.",w:"헨리 마틴",y:"1781–1812",s:"1806년, 인도 캘커타에 도착하며"},
+{c:"mission",t:"우리는 부활절에 이곳에 왔습니다. 그날 죽음의 빗장을 깨뜨리신 주님께서 이 백성을 묶은 줄을 끊으시고, 하나님 자녀의 빛과 자유로 이끄소서.",w:"헨리 아펜젤러",y:"1858–1902",s:"1885년 4월 5일, 제물포에 도착하며 드린 기도"},
+
+{c:"comfort",t:"십자가를 기꺼이 지면, 십자가가 너를 지고 갈 것이다.",w:"토마스 아 켐피스",y:"1380?–1471",s:"「그리스도를 본받아」 2권 12장"},
+{c:"comfort",t:"나는 은혜가 겨울에 가장 잘 자라는 것을 봅니다.",w:"사무엘 러더퍼드",y:"1600–1661",s:"애버딘 유배 중 쓴 편지"},
+{c:"comfort",t:"기억하라, 너를 구원하는 것은 그리스도를 붙잡은 네 손이 아니라 그리스도시다.",w:"찰스 스펄전",y:"1834–1892",s:"「아침 저녁 묵상」 6월 28일 아침"},
+
+{c:"love",t:"그리스도인은 모든 것 위에 있는 자유로운 주인이어서 누구에게도 매이지 않는다. 동시에 그리스도인은 모든 것을 섬기는 종이어서 모든 사람에게 매인다.",w:"마르틴 루터",y:"1483–1546",s:"「그리스도인의 자유」 (1520)"},
+{c:"love",t:"사랑은 짐을 짐으로 느끼지 않고, 수고를 수고로 여기지 않는다.",w:"토마스 아 켐피스",y:"1380?–1471",s:"「그리스도를 본받아」 3권 5장"},
+{c:"love",t:"원수를 사랑하라는 말씀을 삶으로 보여 준 사람",w:"손양원 목사",y:"1902–1950",s:"‘사랑의 원자탄’",n:"1948년 두 아들을 잃은 장례 예배에서 감사의 기도를 드리고, 아들들을 해친 청년을 용서해 양아들로 삼았어요. 평생 한센병 환자들 곁에서 살았어요.",story:1},
+
+{c:"life",t:"우리가 가진 참되고 건전한 지혜는 거의 전부 두 가지로 이루어진다. 하나님을 아는 것과 우리 자신을 아는 것이다.",w:"장 칼뱅",y:"1509–1564",s:"「기독교 강요」 1권 1장"},
+{c:"life",t:"나 자신을 한 번 볼 때마다, 그리스도를 열 번 바라보라.",w:"로버트 머리 맥체인",y:"1813–1843",s:"편지"},
+{c:"life",t:"사람은 계획하지만, 이루시는 분은 하나님이시다.",w:"토마스 아 켐피스",y:"1380?–1471",s:"「그리스도를 본받아」 1권 19장"},
+{c:"life",t:"하나님께 온전히 기대는 자리인 겸손은, 모든 덕의 뿌리다.",w:"앤드류 머레이",y:"1828–1917",s:"「겸손」"},
+{c:"life",t:"살아 있는 동안, 온 힘을 다해 살기로 결심한다.",w:"조나단 에드워즈",y:"1703–1758",s:"「결심문」 6번"}
+];
+
 /* ================================== */
 
 const PTS={gold:10,silver:5,bronze:2,iron:1};
@@ -1012,7 +1552,7 @@ $("rkMore").addEventListener("click",()=>{rkAll=!rkAll;renderBoard()});
 
 function renderLedger(){
   const m=money(),okN=dons.filter(d=>d.ok).length;
-  $("inRows").innerHTML=dons.slice().reverse().map(d=>`<tr><td class="nw">${esc(md(d.date))}</td><td class="nw">${esc(d.match)}</td><td class="num">${won(d.amt)}</td><td><span class="st${d.ok?"":" wait"}">${d.ok?"확인 완료":"확인 중"}</span></td></tr>`).join("");
+  $("inRows").innerHTML=dons.slice().reverse().map(d=>`<tr><td class="nw">${esc(md(d.date))}</td><td class="nw">${d.qty}개${meId&&d.code===meId?'<em class="mytag">내 후원</em>':""}</td><td class="num">${won(d.amt)}</td><td><span class="st${d.ok?"":" wait"}">${d.ok?"확인 완료":"확인 중"}</span></td></tr>`).join("");
   $("outRows").innerHTML=spend.slice().reverse().map(x=>`<tr><td class="nw">${esc(md(x.date))}</td><td>${x.receipt?`<a href="${esc(x.receipt)}" target="_blank" rel="noopener">${esc(x.what)}</a>`:esc(x.what)}${x.qty?" "+x.qty+"개":""}</td><td class="num">${won(x.amt)}</td></tr>`).join("");
   $("inCount").textContent=okN+"건";$("outCount").textContent=spend.length+"건";
   $("inTotal").textContent=won(m.inSum);$("outTotal").textContent=won(m.outSum);
@@ -1051,11 +1591,10 @@ function showVerse(anim){
   if(!anim||reduce){put();return}
   card.classList.add("turn");setTimeout(()=>{put();card.classList.remove("turn")},180);
 }
-$("vOpen").addEventListener("click",()=>{showVerse(false);$("dlg").hidden=false;$("vNext").focus()});
 $("vNext").addEventListener("click",e=>{e.stopPropagation();showVerse(true)});
-$("vClose").addEventListener("click",e=>{e.stopPropagation();$("dlg").hidden=true;$("vOpen").focus()});
+$("vClose").addEventListener("click",e=>{e.stopPropagation();closeTop()});
 $("vcard").addEventListener("click",()=>showVerse(true));
-$("dlg").addEventListener("click",e=>{if(e.target===$("dlg")){$("dlg").hidden=true}});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))closeTop()});
 
 /* ===== 하나님께 칭찬받기 ===== */
 const PRAISE=[
@@ -1137,10 +1676,8 @@ function openPraise(first){
   if(!reduce){cancelAnimationFrame(prRaf);prLast=performance.now();prRaf=requestAnimationFrame(prLoop)}
 }
 function closePraise(){$("praise").hidden=true;cancelAnimationFrame(prRaf)}
-$("prOpen").addEventListener("click",()=>openPraise(false));
 $("prNext").addEventListener("click",()=>showPraise(false));
-$("prClose").addEventListener("click",closePraise);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("dlg").hidden)$("dlg").hidden=true;if(!$("praise").hidden)closePraise()}});
+$("prClose").addEventListener("click",closeTop);
 
 /* ===== 후원 폼 ===== */
 let qty=3,mode="new",chars=[],rev=[],lastVerse=null,av=avRand(),avTouched=false;
@@ -1176,7 +1713,8 @@ function renderForm(){
   $("miniBtns").hidden=!chars.length;
   const kd=known();
   if(kd&&!avTouched){av=JSON.parse(JSON.stringify(kd.av&&kd.av.g?kd.av:avFrom(kd.code)))}
-  renderAv();
+  if(isOpen("avatar"))renderAv();
+  $("avMini").innerHTML=avatar(av);
   const m=previewMask(),t=tierOf(m);
   $("pAv").innerHTML=avatar(av);
   $("pWho").textContent=m||(kd&&kd.anon)||"익명의 ○○○";
@@ -1195,22 +1733,15 @@ function genCode(){
 function genMatch(){let m;do{m="버거"+String(rnd(10000)).padStart(4,"0")}while(dons.some(d=>d.match===m));return m}
 function renderPay(last,changed){
   const mine=meId?dons.filter(d=>d.code===meId):[];
-  if(!myCode||!mine.length){$("pay").hidden=true;return}
+  if(!myCode||!mine.length){$("pay").hidden=true;renderMe();return}
   const p=last||mine.slice().reverse().find(d=>!d.ok);
   let h=`<h3>${p?"입금 안내":"내 하늘통장"}</h3>`;
   if(changed)h+=`<p class="hint">공개 방식이 바뀌어서 지난 기록도 새 방식으로 보여요.</p>`;
-  if(p){
-    h+=`<div class="payrows">
-      <div class="payrow"><span>보낼 금액</span><b>${won(p.amt)}</b><button type="button" class="copy" data-copy="${p.amt}">복사</button></div>
-      <div class="payrow"><span>${esc(C.bank)} ${esc(C.acct)}<br><small>예금주 ${esc(C.holder)}</small></span><button type="button" class="copy" data-copy="${esc(C.bank+" "+C.acct)}">계좌 복사</button></div>
-      <div class="payrow"><span>받는 분 통장 표시에 꼭 적기</span><b class="code">${esc(p.match)}</b><button type="button" class="copy" data-copy="${esc(p.match)}">복사</button></div>
-    </div>${C.toss||C.kakao?`<div class="paybtns">${C.toss?`<a class="btn" href="${esc(C.toss)}">토스로 보내기</a>`:""}${C.kakao?`<a class="btn kakao" href="${esc(C.kakao)}">카카오페이로 보내기</a>`:""}</div>`:""}
-    ${LIVE?`<p class="hint" style="margin-top:10px">입금하면 보통 1~2분 안에 자동으로 확인돼요. 이 화면을 열어 두면 저절로 바뀌어요.</p>`:""}`;
-  }
-  h+=`<p class="lbl" style="margin-top:16px">하늘통장 번호 (캡처해 두세요)</p><p class="code">${esc(myCode)}</p>
-    <ul class="mylist">${mine.slice().reverse().map(d=>`<li><span class="nw">${esc(md(d.date))} · ${d.qty}개 · ${esc(d.match)}</span>${d.ok?`<span class="st">확인 완료</span>`:LIVE?`<span class="st wait">입금 확인 중</span>`:`<button type="button" data-ok="${esc(d.match)}">(예시) 관리자 입금 확인</button>`}</li>`).join("")}</ul>`;
+  if(p)h+=payBlock(p);
+  h+=`<div style="margin-top:14px">${codeRow()}</div>${myList(mine)}`;
   if(lastVerse)h+=`<div class="thanks"><p>${esc(lastVerse[0])}</p><p class="ref">${esc(lastVerse[1])} · 후원해 줘서 고마워요</p></div>`;
   $("pay").innerHTML=h;$("pay").hidden=false;
+  renderMe();
 }
 function renderAll(last,changed){renderForm();renderBoard();renderLedger();renderGauge();renderPay(last,changed)}
 
@@ -1227,6 +1758,7 @@ $("name").addEventListener("input",e=>{chars=Array.from(e.target.value.replace(/
 $("hideAll").addEventListener("click",()=>{rev=chars.map(()=>false);renderForm()});
 $("showAll").addEventListener("click",()=>{rev=chars.map(()=>true);renderForm()});
 $("avRand").addEventListener("click",()=>{av=Object.assign(avRand(av.g),{ar:av.ar});avTouched=true;renderForm()});
+$("avRandG").addEventListener("click",()=>{av=Object.assign(avRand(av.g),{ar:av.ar});avTouched=true;renderForm()});
 document.addEventListener("click",e=>{
   const pre=e.target.closest("[data-pre]");if(pre){qty=+pre.dataset.pre;renderForm();return}
   const t=e.target.closest("[data-t]");if(t){const i=+t.dataset.t;rev[i]=!rev[i];renderForm();return}
@@ -1238,7 +1770,7 @@ document.addEventListener("click",e=>{
   const rp=e.target.closest("[data-rkp]");if(rp){rkP=rp.dataset.rkp;rkAll=false;renderBoard();return}
   const rt=e.target.closest("[data-rkt]");if(rt){rkT=rt.dataset.rkt;rkAll=false;renderBoard();return}
   const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
-  const ok=e.target.closest("[data-ok]");if(ok){const d=dons.find(x=>x.match===ok.dataset.ok);if(d){d.ok=true;save();renderAll();setTimeout(()=>openPraise(true),300)}}
+  const ok=e.target.closest("[data-ok]");if(ok){const d=dons.find(x=>x.match===ok.dataset.ok);if(d){d.ok=true;save();renderAll();setTimeout(()=>openL("praise",true),300)}}
 });
 $("form").addEventListener("submit",e=>{
   e.preventDefault();
@@ -1256,7 +1788,7 @@ $("form").addEventListener("submit",e=>{
   }
   const dn={date:todayISO(),code,qty,amt:qty*C.price,match:genMatch(),ok:false,local:true};
   dons.push(dn);
-  myCode=code;lastVerse=VERSES[pick(VERSES,-1)];
+  myCode=code;meId=code;lastVerse=VERSES[pick(VERSES,-1)];
   mode="have";$("code").value=code;$("name").value="";chars=[];rev=[];avTouched=false;
   save();renderAll(dn,changed);
   $("pay").scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
@@ -1773,7 +2305,7 @@ async function liveRefresh(){
   applyState(st);
   renderAll();renderGameRank();
   const nowOk=meDons.filter(d=>d.ok&&wasPending.includes(d.match));
-  if(nowOk.length){toast("입금이 확인됐어요!");setTimeout(()=>openPraise(true),400)}
+  if(nowOk.length){toast("입금이 확인됐어요!");setTimeout(()=>openL("praise",true),400)}
   schedulePoll();
 }
 function schedulePoll(){clearTimeout(pollT);if(meDons.some(d=>!d.ok))pollT=setTimeout(()=>liveRefresh().catch(()=>schedulePoll()),60000)}
@@ -1811,6 +2343,323 @@ async function liveDonate(){
   finally{busy=false;if(btn)btn.disabled=false}
 }
 
+/* ===== 팝업 관리 (뒤로가기로 닫힘) ===== */
+const LY={},lstack=[];
+function regL(id,el,on,off){LY[id]={el,on,off}}
+function isOpen(id){return lstack.includes(id)}
+function openL(id,arg){
+  const L=LY[id];if(!L||isOpen(id))return;
+  lstack.push(id);L.el.hidden=false;L.el.style.zIndex=String(20+lstack.length*2);
+  document.documentElement.classList.add("lock");
+  try{history.pushState({hbl:lstack.length},"")}catch(e){}
+  if(L.on)L.on(arg);
+  if(L.el.classList.contains("sheet")){L.el.scrollTop=0;const b=L.el.querySelector(".sback");if(b)b.focus({preventScroll:true})}
+}
+function popL(){
+  const id=lstack.pop();if(!id)return;const L=LY[id];
+  L.el.hidden=true;if(L.off)L.off();
+  if(!lstack.length)document.documentElement.classList.remove("lock");
+}
+function closeTop(){if(!lstack.length)return;if(history.state&&history.state.hbl===lstack.length)history.back();else popL()}
+function closeAll(){const n=lstack.length;if(!n)return;if(history.state&&history.state.hbl===n)history.go(-n);else while(lstack.length)popL()}
+addEventListener("popstate",e=>{const d=(e.state&&e.state.hbl)||0;while(lstack.length>d)popL()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lstack.length){e.preventDefault();closeTop()}});
+
+/* ===== 내 하늘통장 (메인 카드) ===== */
+function meDonor(){return meId?donors.find(x=>x.code===meId):null}
+function myAv(){const d=meDonor();return avTouched||!d?av:(d.av&&d.av.g?d.av:avFrom(d.code))}
+function payBlock(p){
+  return `<div class="payrows">
+      <div class="payrow"><span>보낼 금액</span><b>${won(p.amt)}</b><button type="button" class="copy" data-copy="${p.amt}">복사</button></div>
+      <div class="payrow"><span>${esc(C.bank)} ${esc(C.acct)}<br><small>예금주 ${esc(C.holder)}</small></span><button type="button" class="copy" data-copy="${esc(C.bank+" "+C.acct)}">계좌 복사</button></div>
+      <div class="payrow"><span>받는 분 통장 표시에 꼭 적기</span><b class="code">${esc(p.match)}</b><button type="button" class="copy" data-copy="${esc(p.match)}">복사</button></div>
+    </div>${C.toss||C.kakao?`<div class="paybtns">${C.toss?`<a class="btn" href="${esc(C.toss)}">토스로 보내기</a>`:""}${C.kakao?`<a class="btn kakao" href="${esc(C.kakao)}">카카오페이로 보내기</a>`:""}</div>`:""}
+    ${LIVE?`<p class="hint" style="margin-top:10px">입금이 확인되면 이 화면이 저절로 바뀌고 칭찬 장면이 떠요.</p>`:""}`;
+}
+function codeRow(){return `<div class="coderow"><p class="lbl">하늘통장 번호 · 잃어버리지 않게 저장해 두세요</p><span class="code">${esc(myCode)}</span><span class="sp"></span><button type="button" class="copy" data-copy="${esc(myCode)}">복사</button><button type="button" class="copy" data-share="1">카톡·메모에 저장</button></div>`}
+function myList(mine){return `<ul class="mylist">${mine.slice().reverse().map(d=>`<li><span class="nw">${esc(md(d.date))} · ${d.qty}개 · ${esc(d.match||"")}</span>${d.ok?`<span class="st">확인 완료</span>`:LIVE?`<span class="st wait">입금 확인 중</span>`:`<button type="button" data-ok="${esc(d.match)}">(예시) 관리자 입금 확인</button>`}</li>`).join("")}</ul>`}
+function renderMe(){
+  const on=!!myCode&&(!LIVE||!!meId);
+  $("meSec").hidden=!on;$("meChip").hidden=!on;
+  if(!on)return;
+  const d=meDonor()||{},mine=dons.filter(x=>x.code===meId),ok=mine.filter(x=>x.ok),pend=mine.filter(x=>!x.ok);
+  const t=tierOf(d.mask||null),q=ok.reduce((s,x)=>s+x.qty,0);
+  let h=`<div class="mehead"><div class="mav">${avatar(myAv())}</div><div><p class="lbl">내 하늘통장</p><p class="mename">${esc(d.mask||d.anon||"익명의 후원자")}</p><p class="mestat"><span class="coin s ${t}"></span>${TN[t]} · 확인된 햄버거 ${q}개 · ${q*PTS[t]}점${pend.length?` · <span class="st wait">입금 확인 중 ${pend.length}건</span>`:""}</p></div></div>`;
+  if(pend.length)h+=`<div class="pay paybox"><h3>입금 안내</h3>${payBlock(pend[pend.length-1])}</div>`;
+  h+=codeRow();
+  if(mine.length)h+=`<details><summary>내 후원 기록 ${mine.length}건</summary>${myList(mine)}</details>`;
+  $("meCard").innerHTML=h;
+}
+async function shareCode(){
+  const t=`햄버거 기도회 하늘통장 번호: ${myCode}\n다른 폰에서는 ‘번호 있어요’에 이 번호를 넣으면 내 기록이 이어져요.\n${location.origin+location.pathname}`;
+  if(navigator.share){try{await navigator.share({title:"햄버거 기도회 하늘통장",text:t});return}catch(e){if(e&&e.name==="AbortError")return}}
+  copy(t);
+}
+$("meChip").addEventListener("click",()=>{closeAll();setTimeout(()=>$("meSec").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),60)});
+$("logo").addEventListener("click",e=>{e.preventDefault();closeAll();setTimeout(()=>scrollTo({top:0,behavior:reduce?"auto":"smooth"}),60)});
+
+/* ===== 캐릭터 저장 ===== */
+function avSheetOn(){
+  renderAv();
+  $("avDone").textContent=myCode?"이 캐릭터로 저장":"완료";
+  $("avSaveHint").textContent=myCode?"저장하면 상급판과 마을에 바로 반영돼요.":"다음 후원 신청 때 함께 저장돼요.";
+}
+$("avDone").addEventListener("click",async()=>{
+  if(!myCode||!avTouched){closeTop();return}
+  const btn=$("avDone");btn.disabled=true;
+  try{
+    if(LIVE)await api("POST",{action:"avatar",code:myCode,av});
+    const d=meDonor();if(d){d.av=JSON.parse(JSON.stringify(av));if(!LIVE)d.local=true}
+    avTouched=false;save();renderAll();toast("캐릭터를 저장했어요");closeTop();
+  }catch(e){toast(e.message||"저장하지 못했어요. 잠시 뒤 다시 해 주세요")}
+  finally{btn.disabled=false}
+});
+
+/* ===== 하늘통장 번호 찾기 ===== */
+function rcOn(){$("rcErr").textContent="";if(!$("rcD").value)$("rcD").value=todayISO();setTimeout(()=>$("rcM").focus(),60)}
+$("sh-recover").addEventListener("click",e=>{if(e.target===$("sh-recover"))closeTop()});
+$("rcForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("rcErr").textContent="";
+  const m=$("rcM").value.replace(/\D/g,""),a=+$("rcA").value.replace(/\D/g,""),d=$("rcD").value;
+  if(m.length!==4||!a||!d){$("rcErr").textContent="입금표시 숫자 4자리, 금액, 날짜를 모두 넣어 주세요";return}
+  const btn=$("rcForm").querySelector(".go");btn.disabled=true;
+  try{
+    let code="";
+    if(LIVE)code=(await api("POST",{action:"recover",match:"버거"+m,amt:a,date:d})).code;
+    else{const dn=dons.find(x=>x.match==="버거"+m&&x.amt===a&&x.date===d);if(!dn)throw new Error("일치하는 후원을 찾지 못했어요. 입금표시, 금액, 날짜를 다시 확인해 주세요");code=dn.code}
+    const fromGive=isOpen("give");
+    mode="have";$("code").value=code;
+    if(fromGive)closeTop();else closeAll();
+    if(LIVE)await loadMe(code,false);else{myCode=code;meId=code;save();renderAll()}
+    toast("번호를 찾았어요: "+code);
+    if(!fromGive)setTimeout(()=>$("meSec").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}),120);
+  }catch(err){$("rcErr").textContent=err.message||"찾지 못했어요"}
+  finally{btn.disabled=false}
+});
+
+/* ===== 궁금해요 ===== */
+let qaC="all",qaD=0,qaT=0;
+function renderQA(){
+  $("qaCat").innerHTML=[["all","📚","전체"],...QCAT].map(([k,i,l])=>`<button type="button" class="chip sm" data-qc="${k}" aria-pressed="${k===qaC}">${i} ${l}</button>`).join("");
+  $("qaLv").innerHTML=["전체","쉬움","중간","어려움"].map((l,i)=>`<button type="button" data-ql="${i}" aria-pressed="${i===qaD}">${l}</button>`).join("");
+  const terms=$("qaQ").value.trim().split(/\s+/).filter(Boolean);
+  const L=QA.filter(x=>(qaC==="all"||x.c===qaC)&&(!qaD||x.d===qaD)&&terms.every(t=>(x.q+" "+x.a+" "+x.r).includes(t)));
+  $("qaCount").textContent=L.length?`질문 ${L.length}개 · 눌러서 답 보기`:"";
+  if(!L.length){$("qaList").innerHTML=`<p class="empty">찾는 질문이 없어요. 다른 낱말로 검색해 보세요.</p>`;return}
+  const rx=terms.length?new RegExp(terms.map(t=>esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g"):null;
+  const hl=s=>rx?esc(s).replace(rx,m=>`<mark>${m}</mark>`):esc(s);
+  let h="";
+  QCAT.forEach(([k,i,l])=>{
+    const g=L.filter(x=>x.c===k).sort((a,b)=>a.d-b.d);if(!g.length)return;
+    h+=`<section class="qgrp"><h3>${i} ${l} <small>${g.length}개</small></h3>`+g.map(x=>`<details class="qa"${terms.length?" open":""}><summary><span class="lv lv${x.d}">${QLV[x.d]}</span><span>${hl(x.q)}</span></summary><div class="qaa"><p>${hl(x.a)}</p><p class="qref">📖 함께 읽기: ${esc(x.r)}</p>${x.n?`<p class="qnote">${esc(x.n)}</p>`:""}</div></details>`).join("")+`</section>`;
+  });
+  $("qaList").innerHTML=h;
+}
+$("qaQ").addEventListener("input",()=>{clearTimeout(qaT);qaT=setTimeout(renderQA,150)});
+
+/* ===== 믿음의 선배 한마디 ===== */
+let qtC="all",qtI=-1;
+const qWho=x=>`<b>${esc(x.w)}</b> (${esc(x.y)}) · ${esc(x.s)}`;
+function qtToday(){
+  const pool=QUOTES.filter(x=>!x.story);qtI=pick(pool,qtI);const x=pool[qtI];
+  $("qtToday").innerHTML=`<p class="kick">오늘의 한마디</p><p class="qt">${esc(x.t)}</p><p class="qwho">${qWho(x)}</p>${x.n?`<p class="qn">${esc(x.n)}</p>`:""}<div class="mini"><button type="button" class="chip sm" data-qtnext="1">다른 한마디</button><button type="button" class="chip sm" data-copy="${esc(x.t+" — "+x.w)}">복사</button></div>`;
+}
+function renderQuotes(){
+  $("qtCat").innerHTML=[["all","📚","전체"],...QTCAT].map(([k,i,l])=>`<button type="button" class="chip sm" data-qtc="${k}" aria-pressed="${k===qtC}">${i} ${l}</button>`).join("");
+  $("qtList").innerHTML=QUOTES.filter(x=>qtC==="all"||x.c===qtC).map(x=>`<figure class="qcard${x.story?" story":""}"><p class="qt">${esc(x.t)}</p><p class="qwho">${qWho(x)}</p>${x.n?`<p class="qn">${esc(x.n)}</p>`:""}</figure>`).join("");
+  if(qtI<0)qtToday();
+}
+
+/* ===== 햄버거 마을 ===== */
+const EMOS=[["hi","👋","안녕!"],["pray","🙏","기도해요"],["burger","🍔","배고파요"],["love","❤️","사랑해요"],["joy","🎉","할렐루야!"],["amen","🙌","아멘!"]];
+const ZONES=[[.07,.2,"⛪ 교회 들어가기","praise"],[.27,.33,"❓ 질문 우체통 열기","qa"],[.37,.44,"🏆 상급판 보기","board"],[.5,.57,"📜 말씀 샘에서 말씀 뽑기","verse"],[.64,.71,"🎮 오락실 들어가기","games"],[.79,.94,"🍔 가게에서 후원하기","give"]];
+const TSPD=.12;
+let gid="";
+try{gid=localStorage.getItem("hb_gid")||""}catch(e){}
+if(!/^[a-z0-9]{8,12}$/.test(gid)){gid=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>"abcdefghijkmnpqrstuvwxyz23456789"[b%32]).join("");try{localStorage.setItem("hb_gid",gid)}catch(e){}}
+const ME={x:.4+Math.random()*.2,tx:null,dir:0,emo:"",es:0,face:1};
+const tPeople=new Map();
+let townOn=false,tRaf=0,tLast=0,tW=0,tSW=0,tSH=0,chH=100,camX=0,hbT=0,hbBusy=false,tZone=null,tHour=-1;
+const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function townBg(){
+  const hr=new Date(Date.now()+KST).getUTCHours();tHour=hr;
+  const night=hr>=19||hr<6,dusk=hr>=17&&hr<19;
+  const sky=night?["#0d1a45","#2f4590"]:dusk?["#ff9a6b","#ffe0a3"]:["#6cc0ff","#e2f5ff"];
+  const H1=night?"#1d3a2b":"#9bd886",H2=night?"#25472f":"#79c765",G=night?"#2c5634":"#82d067",P=night?"#6a5942":"#ecd7ab",PL=night?"#5a4a36":"#d9bf8d",W=night?"#ffd86b":"#cfeaff",T=night?"#f4ecdd":"#2a1709";
+  const r=seeded("town-stars");
+  let s=`<svg viewBox="0 0 1500 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect x="0" y="-300" width="1500" height="800" fill="url(#tSky)"/>`;
+  if(night){s+=`<g fill="#fff">`;for(let i=0;i<46;i++)s+=`<circle cx="${(r()*1500).toFixed(0)}" cy="${(-120+r()*300).toFixed(0)}" r="${(.8+r()*1.6).toFixed(1)}" opacity="${(.5+r()*.5).toFixed(2)}"/>`;s+=`</g><circle cx="1240" cy="70" r="30" fill="#fff6c8"/><circle cx="1254" cy="62" r="26" fill="${sky[0]}"/>`}
+  else s+=`<circle cx="1240" cy="80" r="${dusk?42:34}" fill="${dusk?"#ffcf6b":"#fff2a6"}"/><circle cx="1240" cy="80" r="${dusk?70:58}" fill="#fff" opacity=".18"/>`;
+  if(!night)s+=`<g class="tcloud" fill="#fff" opacity=".9"><ellipse cx="160" cy="70" rx="58" ry="18"/><ellipse cx="200" cy="58" rx="40" ry="18"/><ellipse cx="560" cy="110" rx="70" ry="20"/><ellipse cx="610" cy="96" rx="44" ry="20"/><ellipse cx="930" cy="56" rx="60" ry="17"/><ellipse cx="1400" cy="150" rx="56" ry="16"/></g>`;
+  s+=`<path d="M0 330 Q160 250 330 310 Q520 230 720 300 Q900 240 1080 300 Q1280 230 1500 300 V420 H0Z" fill="${H1}"/><path d="M0 370 Q220 320 420 360 Q640 310 860 360 Q1080 320 1300 360 Q1420 340 1500 350 V420 H0Z" fill="${H2}"/>`;
+  const tree=(x,k)=>`<rect x="${x-6}" y="${352-k*6}" width="12" height="${60+k*6}" fill="#8a5a32"/><circle cx="${x}" cy="${338-k*10}" r="${30+k*4}" fill="${night?"#2d6b3a":"#4fae4a"}"/><circle cx="${x-18}" cy="${352-k*8}" r="${20+k*2}" fill="${night?"#2a6034":"#5fbf56"}"/><circle cx="${x+18}" cy="${350-k*8}" r="${21+k*2}" fill="${night?"#245a30":"#46a043"}"/>`;
+  const lamp=x=>`<rect x="${x-2}" y="330" width="4" height="82" fill="#3a3a3a"/><circle cx="${x}" cy="326" r="8" fill="${night?"#ffe07a":"#eeeeee"}"/>${night?`<circle cx="${x}" cy="326" r="30" fill="#ffe07a" opacity=".22"/>`:""}`;
+  [40,350,515,700,905,1130,1465].forEach((x,i)=>s+=tree(x,i%2));
+  [385,725,1105].forEach(x=>s+=lamp(x));
+  /* 교회 */
+  s+=`<rect x="178" y="150" width="34" height="64" fill="#fff8ea" stroke="#c9b08a" stroke-width="2"/><path d="M172 154 L195 112 L218 154Z" fill="#c8281c"/><rect x="192" y="74" width="6" height="40" fill="#f2b705"/><rect x="182" y="86" width="26" height="6" fill="#f2b705"/>
+  <path d="M106 274 L195 200 L284 274Z" fill="#c8281c"/><rect x="118" y="270" width="154" height="142" fill="#fff8ea" stroke="#c9b08a" stroke-width="2"/><circle cx="195" cy="246" r="15" fill="${W}" stroke="#c9b08a" stroke-width="3"/>
+  <rect x="134" y="306" width="24" height="36" rx="12" fill="${W}" stroke="#c9b08a" stroke-width="2"/><rect x="232" y="306" width="24" height="36" rx="12" fill="${W}" stroke="#c9b08a" stroke-width="2"/><path d="M176 412 V362 Q195 340 214 362 V412Z" fill="#8a5a32"/>
+  <text x="195" y="296" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="18" fill="#8a5a32">꿈의교회</text>`;
+  /* 질문 우체통 */
+  s+=`<rect x="441" y="358" width="8" height="54" fill="#6b4a2a"/><rect x="418" y="314" width="54" height="50" rx="10" fill="#e0352b" stroke="#8f1d14" stroke-width="2"/><rect x="428" y="326" width="34" height="5" rx="2" fill="#8f1d14"/><text x="445" y="356" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="24" fill="#fff">?</text><text x="445" y="304" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="14" fill="${T}">질문 우체통</text>`;
+  /* 상급판 게시판 */
+  s+=`<rect x="566" y="330" width="8" height="82" fill="#7a5226"/><rect x="636" y="330" width="8" height="82" fill="#7a5226"/><rect x="552" y="292" width="106" height="66" rx="6" fill="#b9874f" stroke="#7a5226" stroke-width="2"/><rect x="560" y="300" width="90" height="50" rx="3" fill="#fff3d6"/><text x="605" y="320" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="15" fill="#6b4a2a">하늘상급판</text><circle cx="584" cy="336" r="7" fill="#f2b705"/><circle cx="605" cy="336" r="7" fill="#c4ccd4"/><circle cx="626" cy="336" r="7" fill="#c27a3c"/>`;
+  /* 말씀 샘 */
+  s+=`<ellipse cx="800" cy="404" rx="64" ry="12" fill="#9fb0bf"/><rect x="740" y="378" width="120" height="28" rx="12" fill="#cfd8e1" stroke="#9fb0bf" stroke-width="2"/><rect x="746" y="376" width="108" height="8" rx="4" fill="#7cc6ff"/><rect x="792" y="334" width="16" height="46" fill="#cfd8e1"/><ellipse cx="800" cy="334" rx="28" ry="8" fill="#cfd8e1" stroke="#9fb0bf" stroke-width="2"/>
+  <g class="tfount" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round"><path d="M800 326 Q776 296 754 374"/><path d="M800 326 Q824 296 846 374"/><path d="M800 326 V290"/></g><text x="800" y="276" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="14" fill="${T}">말씀 샘</text>`;
+  /* 오락실 */
+  s+=`<rect x="955" y="300" width="110" height="112" fill="#5b3fa0"/><rect x="946" y="288" width="128" height="16" rx="4" fill="#3e2a73"/><rect x="964" y="254" width="92" height="30" rx="8" fill="#1d1240" stroke="#ff6bd6" stroke-width="3"/><text x="1010" y="276" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="18" fill="#ffe36b">오락실</text><rect x="965" y="320" width="26" height="22" rx="3" fill="#7af0ff"/><rect x="1029" y="320" width="26" height="22" rx="3" fill="#7af0ff"/><rect x="995" y="352" width="30" height="60" rx="3" fill="#2b1e55"/>`;
+  /* 햄버거 가게 */
+  s+=`<rect x="1180" y="276" width="230" height="18" rx="4" fill="#8a4513"/><rect x="1190" y="292" width="210" height="120" fill="#fff1d0" stroke="#d9b77a" stroke-width="2"/>`;
+  for(let i=0;i<10;i++)s+=`<rect x="${1190+i*21}" y="294" width="21" height="24" fill="${i%2?"#ffffff":"#c8281c"}"/><circle cx="${1200.5+i*21}" cy="318" r="10.5" fill="${i%2?"#ffffff":"#c8281c"}"/>`;
+  s+=`<use href="#mb" x="1251" y="200" width="88" height="72"/><text x="1295" y="346" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="17" fill="#8a4513">햄버거 가게</text><rect x="1204" y="354" width="62" height="40" rx="4" fill="${W}" stroke="#d9b77a" stroke-width="2"/><rect x="1320" y="354" width="62" height="40" rx="4" fill="${W}" stroke="#d9b77a" stroke-width="2"/><rect x="1278" y="356" width="34" height="56" rx="3" fill="#8a4513"/>`;
+  /* 땅 */
+  s+=`<rect x="0" y="406" width="1500" height="100" fill="${G}"/><rect x="0" y="424" width="1500" height="80" fill="${P}"/><g fill="${PL}">`;
+  for(let x=10;x<1500;x+=46)s+=`<ellipse cx="${x+(x%3)*6}" cy="${448+(x%5)*8}" rx="12" ry="4"/>`;
+  return s+`</g></svg>`;
+}
+function tResize(){
+  const sc=$("tScene");tSW=sc.clientWidth;tSH=sc.clientHeight;
+  tW=Math.max(tSW,tSH*3);$("tWorld").style.width=tW+"px";
+  chH=clamp(tSH*.26,80,150);
+  tPeople.forEach(p=>{if(p.el){p.el.style.height=chH+"px";p.el.style.width=chH*.92+"px"}});
+}
+function tEl(p){
+  const el=document.createElement("div");el.className="vch"+(p.me?" me":"");
+  el.innerHTML=`<div class="vbody"><div class="vav" style="height:100%"></div></div><span class="vname"></span>`;
+  el.style.height=chH+"px";el.style.width=chH*.92+"px";
+  $("tPpl").appendChild(el);p.el=el;p.avKey="";p.nmKey="";
+  p.lane=p.me?0:hsh(p.id)%3;
+}
+function tPaint(p){
+  if(!p.el)tEl(p);
+  const a=p.av&&p.av.g?p.av:avFrom(p.id),k=JSON.stringify(a);
+  if(k!==p.avKey){p.el.querySelector(".vav").innerHTML=avatar(a);p.avKey=k}
+  if(p.n!==p.nmKey){p.el.querySelector(".vname").textContent=p.n;p.nmKey=p.n}
+}
+function tBub(p,emo,ms){
+  const e=EMOS.find(x=>x[0]===emo);if(!e||!p.el)return;
+  let b=p.el.querySelector(".vbub");if(!b){b=document.createElement("span");b.className="vbub";p.el.appendChild(b)}
+  b.textContent=e[1]+" "+e[2];b.style.animation="none";void b.offsetWidth;b.style.animation="";
+  p.bubUntil=performance.now()+(ms||4000);
+}
+function meP(){return tPeople.get("me")}
+function meName(){const d=meDonor();return d?"나 · "+(d.mask||d.anon):"나"}
+function townOpen(){
+  townOn=true;
+  const hr=new Date(Date.now()+KST).getUTCHours();
+  if(!$("tBg").firstChild||hr!==tHour)$("tBg").innerHTML=townBg();
+  $("tEmo").innerHTML=EMOS.map(([k,i,l])=>`<button type="button" data-emo="${k}" aria-label="${l}" title="${l}"><span>${i}</span><span class="el"> ${l}</span></button>`).join("");
+  tPeople.forEach(p=>p.el&&p.el.remove());tPeople.clear();
+  tPeople.set("me",{id:"me",me:true,x:ME.x,face:ME.face,n:meName(),av:myAv()});
+  if(!LIVE)board().slice(0,8).forEach((d,i)=>tPeople.set("n"+i,{id:"n"+i,n:d.show,av:d.av||avFrom(d.code),x:.04+Math.random()*.92,tx:null,face:1,npc:1+Math.random()*3}));
+  tResize();camX=clamp(ME.x*tW-tSW/2,0,tW-tSW);
+  $("tOnline").textContent=LIVE?"친구들을 찾는 중…":`예시 마을 · 지금 ${tPeople.size}명`;
+  tZone=null;$("tGo").hidden=true;
+  tLast=performance.now();cancelAnimationFrame(tRaf);tRaf=requestAnimationFrame(tLoop);
+  if(LIVE)hbSched(60);
+}
+function townClose(){townOn=false;cancelAnimationFrame(tRaf);ME.dir=0;ME.tx=null;if(LIVE)hbSched(700)}
+function tLoop(now){
+  const dt=Math.min(.05,(now-tLast)/1000);tLast=now;
+  const me=meP();let mv=false;
+  if(ME.dir){ME.x+=ME.dir*TSPD*dt;ME.face=ME.dir;mv=true}
+  else if(ME.tx!=null){const d=ME.tx-ME.x;if(Math.abs(d)<.003)ME.tx=null;else{ME.x+=Math.sign(d)*Math.min(Math.abs(d),TSPD*dt);ME.face=Math.sign(d);mv=true}}
+  ME.x=clamp(ME.x,.02,.98);me.x=ME.x;me.face=ME.face;me.mv=mv;
+  tPeople.forEach(p=>{
+    if(p.me)return;
+    if(p.npc!==undefined){p.npc-=dt;if(p.npc<=0){const r=Math.random();if(r<.6)p.tx=clamp(p.x+(Math.random()-.5)*.45,.03,.97);else if(r<.82)tBub(p,EMOS[rnd(EMOS.length)][0]);p.npc=2+Math.random()*5}}
+    if(p.tx==null){p.mv=false;return}
+    const d=p.tx-p.x;
+    if(Math.abs(d)>.3){p.x=p.tx;p.mv=false}
+    else if(Math.abs(d)>.003){p.x+=Math.sign(d)*Math.min(Math.abs(d),TSPD*dt);p.face=Math.sign(d);p.mv=true}
+    else{p.mv=false;if(p.npc!==undefined)p.tx=null}
+  });
+  camX+=(clamp(ME.x*tW-tSW/2,0,tW-tSW)-camX)*Math.min(1,dt*6);
+  $("tWorld").style.transform=`translate3d(${(-camX).toFixed(1)}px,0,0)`;
+  tPeople.forEach(p=>{
+    tPaint(p);
+    const sc=[1,.92,.85][p.lane],b=tSH*(.07+p.lane*.04),w=chH*.92;
+    p.el.style.transform=`translate3d(${(p.x*tW-w/2).toFixed(1)}px,${(-b).toFixed(1)}px,0) scale(${sc})`;
+    p.el.style.zIndex=p.me?60:30-p.lane*10;
+    p.el.classList.toggle("walk",!!p.mv);p.el.classList.toggle("vflip",p.face<0);p.el.classList.toggle("away",!!p.away);
+    if(p.bubUntil&&now>p.bubUntil){const b2=p.el.querySelector(".vbub");if(b2)b2.remove();p.bubUntil=0}
+  });
+  const z=ZONES.find(z=>ME.x>=z[0]&&ME.x<=z[1])||null;
+  if(z!==tZone){tZone=z;$("tGo").hidden=!z;if(z)$("tGo").textContent=z[2]}
+  tRaf=requestAnimationFrame(tLoop);
+}
+$("tScene").addEventListener("pointerdown",e=>{if(e.target.closest(".tgo"))return;const r=$("tScene").getBoundingClientRect();ME.tx=clamp((e.clientX-r.left+camX)/tW,.02,.98);ME.dir=0});
+$("tGo").addEventListener("click",()=>{if(tZone)openL(tZone[3])});
+[["tL",-1],["tR",1]].forEach(([id,d])=>{
+  const b=$(id);
+  b.addEventListener("pointerdown",e=>{e.preventDefault();ME.dir=d;ME.tx=null;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(t=>b.addEventListener(t,()=>{if(ME.dir===d)ME.dir=0}));
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ME.tx=clamp(ME.x+d*.06,.02,.98)}});
+});
+document.addEventListener("keydown",e=>{if(!townOn||lstack[lstack.length-1]!=="town")return;if(e.key==="ArrowLeft"){ME.dir=-1;e.preventDefault()}if(e.key==="ArrowRight"){ME.dir=1;e.preventDefault()}});
+document.addEventListener("keyup",e=>{if((e.key==="ArrowLeft"&&ME.dir<0)||(e.key==="ArrowRight"&&ME.dir>0))ME.dir=0});
+addEventListener("resize",()=>{if(townOn)tResize()});
+function townEmote(k){ME.emo=k;ME.es++;const me=meP();if(me)tBub(me,k);if(LIVE)hbSched(150)}
+function hbSched(ms){clearTimeout(hbT);hbT=setTimeout(hbSend,ms!=null?ms:(townOn?3500:30000))}
+async function hbSend(){
+  if(!LIVE)return;
+  if(document.hidden||hbBusy){hbSched();return}
+  hbBusy=true;
+  const body={action:"here",gid,code:myCode||"",x:+ME.x.toFixed(3),emo:ME.emo,es:ME.es,v:townOn?1:0};
+  if(!myCode)body.av=av;
+  try{townApply(await api("POST",body))}catch(e){}
+  finally{hbBusy=false;hbSched()}
+}
+function townApply(j){
+  $("townTile").textContent=`지금 ${j.n}명 접속 중`;$("townTile").classList.add("live");
+  if(!townOn)return;
+  $("tOnline").textContent=`지금 ${j.n}명 접속 중`;
+  const seen=new Set(["me"]),nowP=performance.now();
+  j.people.forEach(o=>{
+    seen.add(o.id);let p=tPeople.get(o.id);
+    if(!p){p={id:o.id,x:o.x,tx:o.x,face:1};tPeople.set(o.id,p)}
+    p.tx=o.x;p.n=o.n||"방문자";p.av=o.av;p.away=!o.v;
+    if(o.emo&&o.ea<9000){const at=Date.now()-o.ea;if(!p.lastEmo||Math.abs(at-p.lastEmo)>800){p.lastEmo=at;tPaint(p);tBub(p,o.emo,4000)}}
+  });
+  tPeople.forEach((p,id)=>{if(!seen.has(id)){if(p.el)p.el.remove();tPeople.delete(id)}});
+  const me=meP();if(me){me.n=meName();me.av=myAv()}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&LIVE)hbSched(300)});
+
+/* ===== 버튼 연결 ===== */
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){e.preventDefault();openL(o.dataset.open);return}
+  const c=e.target.closest("[data-close]");if(c){e.preventDefault();closeTop();return}
+  if(e.target.closest("[data-share]")){shareCode();return}
+  const qc=e.target.closest("[data-qc]");if(qc){qaC=qc.dataset.qc;renderQA();return}
+  const ql=e.target.closest("[data-ql]");if(ql){qaD=+ql.dataset.ql;renderQA();return}
+  const tc=e.target.closest("[data-qtc]");if(tc){qtC=tc.dataset.qtc;renderQuotes();return}
+  if(e.target.closest("[data-qtnext]")){qtToday();return}
+  const em=e.target.closest("[data-emo]");if(em){townEmote(em.dataset.emo);return}
+});
+function initLayers(){
+  regL("give",$("sh-give"),()=>renderForm());
+  regL("avatar",$("sh-avatar"),avSheetOn,()=>{renderForm();renderMe();const me=meP();if(me)me.av=myAv()});
+  regL("recover",$("sh-recover"),rcOn);
+  regL("board",$("sh-board"),()=>renderBoard());
+  regL("ledger",$("sh-ledger"),()=>renderLedger());
+  regL("qa",$("sh-qa"),()=>renderQA());
+  regL("quotes",$("sh-quotes"),()=>renderQuotes());
+  regL("games",$("sh-games"),()=>{renderGameUI();requestAnimationFrame(gResize)},()=>{if(gs==="play")stopGame()});
+  regL("town",$("sh-town"),townOpen,townClose);
+  regL("faq",$("sh-faq"));
+  regL("verse",$("dlg"),()=>{showVerse(false);$("vNext").focus()});
+  regL("praise",$("praise"),f=>openPraise(!!f),()=>{$("praise").hidden=true;cancelAnimationFrame(prRaf)});
+  $("qaTileN").textContent=`기독교 질문 ${QA.length}개`;
+  $("townTile").textContent=LIVE?"접속한 친구들 만나기":"예시 마을 구경하기";
+  const h=location.hash.slice(1);
+  if(LY[h]&&!["recover","praise","verse","avatar"].includes(h)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}openL(h)}
+  if(LIVE)hbSched(1500);
+}
+
 /* ===== 시작 ===== */
 $("priceTxt").textContent=won(C.price);
 if(myCode){mode="have";$("code").value=myCode}
@@ -1818,6 +2667,7 @@ if(LIVE){$("demoNote").hidden=true;liveInit()}
 renderAll();
 tickClock();setInterval(tickClock,1000);
 hReset();renderGameUI();
+initLayers();
 }
 </script>
 </body>
